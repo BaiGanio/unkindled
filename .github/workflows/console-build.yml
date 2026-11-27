@@ -12,47 +12,40 @@ on:
     paths-ignore:
     - 'README.md'
 
-# Create an environment variable named DOTNET_VERSION
-# and set it as "8.0.x"
+# The .NET SDK version to use.
+# 9.0 builds both net8.0 and net9.0 projects.
 env:
-  DOTNET_VERSION: '8.0' # The .NET SDK version to use
+  DOTNET_VERSION: '9.0.x'
 
-# Defines a single job named "build-and-test"
 jobs:
   build-and-test:
 
-    # When the workflow runs, this is the name that is logged
-    # This job will run three times, once for each "os" defined
-    name: build-and-test-${{matrix.os}}
-    runs-on: ${{ matrix.os }}
+    # One job per project, so you can see which one breaks.
+    name: build-${{ matrix.project }}
+    runs-on: windows-latest
     strategy:
+      fail-fast: false
       matrix:
-        os: [windows-latest]
+        project:
+          - 1warm-up/Console/Console.Docker.csproj
+          - 1warm-up/C1Boss/C1Boss.Docker.csproj
+          - 2easy/Planetarium.Docker.Api/Planetarium.Docker.Api.csproj
 
-    # Each job run contains these five steps
     steps:
 
     # 1) Check out the source code so that the workflow can access it.
-    - uses: actions/checkout@v2
-    
-    - name: Path
-      shell: pwsh
-      run: |
-        ls
-        
+    - uses: actions/checkout@v4
+
     # 2) Set up the .NET CLI environment for the workflow to use.
-    #    The .NET version is specified by the environment variable.
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: ${{ env.DOTNET_VERSION }}
-        dotnet-quality: 'preview'
 
-    # 3) Restore the dependencies and tools of a project or solution.
+    # 3) Restore the dependencies and tools of the project.
     - name: Install dependencies
-      run: dotnet restore ./src/App/DotNet.Docker.csproj
+      run: dotnet restore ${{ matrix.project }}
 
-    # 4) Build a project or solution and all of its dependencies.
+    # 4) Build the project and all of its dependencies.
     - name: Build
-      run: dotnet build ./src/App/DotNet.Docker.csproj --configuration Release --no-restore
-
+      run: dotnet build ${{ matrix.project }} --configuration Release --no-restore
