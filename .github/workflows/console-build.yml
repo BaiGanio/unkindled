@@ -30,7 +30,7 @@ jobs:
           - 1warm-up/Console/Console.Docker.csproj
           - 1warm-up/ConsoleDb/ConsoleDb.Docker.csproj
           - 1warm-up/C1Boss/C1Boss.Docker.csproj
-          - 2easy/Planetarium.Docker.Api/Planetarium.Docker.Api.csproj
+          - 1warm-up/Planetarium.Docker.Api/Planetarium.Docker.Api.csproj
 
     steps:
 
