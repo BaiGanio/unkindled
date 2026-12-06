@@ -1,22 +1,43 @@
-# SQL SERVER WITH INITIAL DATABASE
+# SQL SERVER WITH INITIAL DATABASE (Planets)
 services:
+  # The keeper of records
   planetarium-mssql-server:
     image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: planetarium-mssql-server
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=P@ssw0rd
     ports:
       - "1437:1433"
-
-  db-init:
-    image: mcr.microsoft.com/mssql-tools:latest
-    depends_on:
-      - planetarium-mssql-server
     volumes:
-      - ./planets.sql:/planets.sql
-    # This command waits 15s for the DB to wake up, then runs the script
-    command: >
-      bash -c "sleep 15s && /opt/mssql-tools/bin/sqlcmd -S planetarium-mssql-server -U sa -P 'P@ssw0rd' -i /planets.sql -C"
+      - planetarium_mssql_data:/var/opt/mssql
+    networks:
+      - unkindled-shared-network
+    # "Healthy" = SQL Server answers a real query
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
 
-volumes: 
+  # A helper: runs planets.sql once, then rests
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      planetarium-mssql-server:
+        condition: service_healthy
+    volumes:
+      - ./planets.sql:/planets.sql:ro
+    networks:
+      - unkindled-shared-network
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd", "-S", "planetarium-mssql-server", "-U", "sa", "-P", "P@ssw0rd", "-C", "-b", "-i", "/planets.sql"]
+    restart: "no"
+
+volumes:
   planetarium_mssql_data:
+
+networks:
+  # The path you opened in Challenge I [1]
+  unkindled-shared-network:
+    external: true

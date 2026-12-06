@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unkindled | Challenge I [2]</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Cinzel for headings, EB Garamond for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/common.css?v=4">
+    <!-- Blade (language) picker: runs early so the page does not flash both languages -->
+    <script src="../../js/blade.js?v=2"></script>
+
+    <link rel="stylesheet" href="../../css/challenge.css?v=2">
+</head>
+<body>
+    <a id="top"></a>
+    <audio id="bg-music" loop>
+        <source src="../../sounds/music-file.mp3" type="audio/mpeg">
+    </audio>
+    <div class="d-flex">
+        <div id="content">
+            <nav class="ds-horizontal-nav mb-5">
+                <div class="ds-nav-container">
+                    <a href="../../index.html" class="ds-nav-link ds-nav-home" title="Return to Bonfire">🔥 Return to Bonfire</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#quick-setup" class="ds-nav-link">Quick Setup</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-scroll" class="ds-nav-link">The Scroll</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#awakening" class="ds-nav-link">Awakening</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#cleansing" class="ds-nav-link">Cleansing the Ash</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#choices" class="ds-nav-link">Choices Of Destiny</a>
+                </div>
+            </nav>
+
+            <div class="container py-5">
+                <!-- Header Section -->
+                <div class="text-center mb-5 fade-in-up">
+                    <h1 class="intro-title ds-gold-glow mb-0">🚀 Challenge I [2]</h1>
+                    <h2 class="h4 italic color-gold" style="font-family: 'Cinzel'; letter-spacing: 4px;">SQL Server &amp; the Planets Database</h2>
+                    <div class="ds-divider"></div>
+                    <p class="italic">The keeper of records woke empty. A memory without memories.<br>Now you shall wake it <b>with</b> the ancient knowledge of the celestial bodies — in a single command.<br>⚔️ 🟦 Same ritual for both blades. No code. Only Docker Compose.</p>
+                </div>
+
+                <!-- Chapter steps: filled by js/chapter-steps.js -->
+                <nav class="ds-steps" data-chapter="I" data-current="2" aria-label="Chapter I steps"></nav>
+
+                <div class="ds-scroll">
+
+                    <h2>📘 Highlights</h2>
+                    <h4>🏗️ Project structure</h4>
+                    <div class="ds-code "><div class="ds-code-label">📂 The map</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    └── 📂 mssql/
+        ├── 🐳 sql.Dockerfile        (Challenge I [1])
+        ├── 📜 planets.sql
+        └── 🐙 docker-compose.yaml</code></pre></div>
+
+                    <h4>⚡ You shall learn to</h4>
+                    <ul>
+                        <li>Describe many vessels in one scroll: <code>docker-compose.yaml</code></li>
+                        <li>Wait until SQL Server is truly awake (a <b>health check</b>), not just started</li>
+                        <li>Let a helper vessel feed <code>planets.sql</code> into the database, then rest</li>
+                        <li>Join the shared path from Challenge I [1]</li>
+                        <li>Wake and cleanse it all with one command</li>
+                        <li>⏱️ Estimated suffering: <b>4 minutes</b>. He-he ;/</li>
+                    </ul>
+
+                    <div class="ds-omen">
+                        <b>❗ A Warning to the Unkindled</b><br>
+                        Walk <a class="ds-turn" href="c1-1.html">Challenge I [1]</a> first. You need Docker and the <code>unkindled-shared-network</code> from there.<br>
+                        Check that Compose is with you: <code>docker compose version</code>.<br>
+                        🍎 <b>Apple silicon</b>: you will see the <code>platform (linux/amd64) does not match…</code> warning again. It is fine.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="quick-setup">🎇 Quick Setup</h2>
+                    <h4>I. Place yourself in the folder</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Shell</div><pre><code>mkdir -p 1warm-up/mssql
+cd 1warm-up/mssql</code></pre></div>
+                    <h4>II. Put the artifact in your pocket</h4>
+                    <p>Make sure the Artifact of The Ancients called <a class="ds-turn" href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/1warm-up/mssql/planets.sql" target="_blank">planets.sql</a> lies in this folder. It does three things:</p>
+                    <ul>
+                        <li>Creates the <code>Planets</code> database — only if it does not exist yet.</li>
+                        <li>Creates a fresh <code>Planet</code> table.</li>
+                        <li>Writes the celestial bodies into it.</li>
+                    </ul>
+                    <h4>III. Make sure the path is open</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker network create unkindled-shared-network</code></pre></div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        <code>already exists</code>? Good. The path from Challenge I [1] still stands.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-scroll">🐙 The Scroll — docker-compose.yaml</h2>
+                    <h4>I. Create a file named <code>docker-compose.yaml</code></h4>
+                    <div class="ds-code "><div class="ds-code-label">🐙 docker-compose.yaml</div><pre><code># SQL SERVER WITH INITIAL DATABASE (Planets)
+services:
+  # The keeper of records
+  planetarium-mssql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: planetarium-mssql-server
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=P@ssw0rd
+    ports:
+      - "1437:1433"
+    volumes:
+      - planetarium_mssql_data:/var/opt/mssql
+    networks:
+      - unkindled-shared-network
+    # "Healthy" = SQL Server answers a real query
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  # A helper: runs planets.sql once, then rests
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      planetarium-mssql-server:
+        condition: service_healthy
+    volumes:
+      - ./planets.sql:/planets.sql:ro
+    networks:
+      - unkindled-shared-network
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd", "-S", "planetarium-mssql-server", "-U", "sa", "-P", "P@ssw0rd", "-C", "-b", "-i", "/planets.sql"]
+    restart: "no"
+
+volumes:
+  planetarium_mssql_data:
+
+networks:
+  # The path you opened in Challenge I [1]
+  unkindled-shared-network:
+    external: true
+</code></pre></div>
+
+                    <h4>🧐 "Why will this work?" — echoes from the void</h4>
+                    <ul>
+                        <li><b>planetarium-mssql-server</b> — the keeper itself. Same image as in Challenge I [1].
+                            <ul>
+                                <li><code>ports "1437:1433"</code> — port <b>1437</b> on your machine. Different from I [1], so both can live together.</li>
+                                <li><code>volumes</code> — the data survives when the vessel dies.</li>
+                                <li><code>healthcheck</code> — every 5 seconds Docker asks <code>SELECT 1</code>. When SQL Server answers, the vessel is <b>healthy</b>.</li>
+                            </ul>
+                        </li>
+                        <li><b>db-init</b> — a helper. It lives just long enough to run one command, then exits.
+                            <ul>
+                                <li><code>depends_on … service_healthy</code> — it waits until the keeper is truly awake. No guessing with <code>sleep</code>.</li>
+                                <li>It reuses the SQL Server image only for its tool, <code>sqlcmd</code>. Nothing new to download.</li>
+                                <li><code>./planets.sql:/planets.sql:ro</code> — your file appears inside the helper. <code>ro</code> = read only.</li>
+                                <li><code>-S planetarium-mssql-server</code> — it finds the keeper by its service <b>name</b>. That is what the network is for.</li>
+                                <li><code>-i /planets.sql</code> — run this file. <code>-C</code> — trust the self-made certificate. <code>-b</code> — fail loudly on an error.</li>
+                            </ul>
+                        </li>
+                        <li><b>networks … external: true</b> — Compose does not create this path. It joins the one you made in I [1]. In the next trial, your console vessel will walk the same path.</li>
+                    </ul>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="awakening">😴 Awakening</h2>
+                    <h4>I. Wake everything</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐙 Docker Compose</div><pre><code>docker compose up -d</code></pre></div>
+                    <h4>II. Look at the vessels</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐙 Docker Compose</div><pre><code>docker compose ps -a</code></pre></div>
+                    <p>Wait until the keeper is <b>healthy</b> and the helper has <b>Exited (0)</b>. Zero means: no errors.</p>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision</div><pre><code>SERVICE                    STATUS
+db-init                    Exited (0) 5 seconds ago
+planetarium-mssql-server   Up 20 seconds (healthy)</code></pre></div>
+                    <h4>III. Hear what the helper did</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐙 Docker Compose</div><pre><code>docker compose logs db-init</code></pre></div>
+                    <h4>IV. Ask the keeper about the celestial bodies</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker exec -it planetarium-mssql-server /opt/mssql-tools18/bin/sqlcmd \
+  -S localhost -U sa -P "P@ssw0rd" -C -d Planets \
+  -Q "SELECT PlanetID, Name FROM Planet ORDER BY PlanetID"</code></pre></div>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision</div><pre><code>PlanetID    Name
+----------- --------
+          1 Mercury
+          2 Venus
+          3 Earth
+          4 Mars
+          5 Jupiter
+          6 Saturn
+          7 Uranus
+          8 Neptune
+
+(8 rows affected)</code></pre></div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        A GUI tool works too (Azure Data Studio, DBeaver, VS Code + SQL Server extension): server <code>localhost,1437</code>, user <code>sa</code>, password <code>P@ssw0rd</code>, database <code>Planets</code>.<br>
+                        <b>Error <code>network unkindled-shared-network declared as external, but could not be found</code></b>? Do step III of the Quick Setup.<br>
+                        <b>Error <code>port is already allocated</code></b>? Something else uses 1437. Change the left number, e.g. <code>"1438:1433"</code>.
+                    </div>
+                    <p class="italic">Eight bodies. Count them again, Unkindled… The ancient astronomers wrote of more.</p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="cleansing">🧹 Cleansing the Ash</h2>
+                    <div class="ds-omen">
+                        <b>❗ Do not cleanse yet</b><br>
+                        The next trial needs this keeper <b>awake</b>. Cleanse only when you leave the chapter.
+                    </div>
+                    <h4>I. Put the vessels to sleep (the data stays)</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐙 Docker Compose</div><pre><code>docker compose down</code></pre></div>
+                    <h4>II. Burn it all, data too</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐙 Docker Compose</div><pre><code>docker compose down -v</code></pre></div>
+                    <p><code>-v</code> also removes the volume. Next <code>up</code> starts from an empty keeper, and the helper writes the planets again.</p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="choices">🌷 Choices Of Destiny</h2>
+                    <p>Congrats! If you travelled so far, you still haven't achieved a dime — besides, this was too easy. ;/<br>
+                    Yet the keeper now remembers the celestial bodies. Something must read them.</p>
+                    <h4>🏠 You approach a workstation. Parts of two ancient scrolls lie in front of you.</h4>
+                    <p><b>📜 Scroll I - The First Docker Challenges</b> (fragment 3/4)<br>
+                    If you choose to forge a console vessel that reads the keeper’s memory:<br>
+                    <a class="ds-turn" href="c1-3.html">→ Turn to Challenge I [3]</a></p>
+                    <p><b>📜 Scroll 0 - The Way Back</b><br>
+                    If the keeper still feels like a stranger:<br>
+                    <a class="ds-turn" href="c1-1.html">→ Return to Challenge I [1]</a></p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-5 pt-5 text-center">
+                    <div class="ds-divider"></div>
+                    <p class="page-number">Page [12]</p>
+                    <a href="../../index.html" class="ds-button mt-3">Return to Bonfire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="../../js/audio.js"></script>
+    <script src="../../js/code-copy.js?v=2"></script>
+    <script src="../../js/chapter-steps.js?v=3"></script>
+</body>
+</html>
