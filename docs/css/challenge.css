@@ -1,0 +1,44 @@
+/* Shared styles for all challenge pages (docs/pages/cI, cII, ...). */
+.color-gold { color: var(--ds-gold); }
+.page-number { font-family: 'Cinzel', serif; letter-spacing: 3px; }
+.fade-in-up { animation: fadeInUp 1.5s ease forwards; }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* The scroll: left-aligned lore + code */
+.ds-scroll { max-width: 960px; margin: 0 auto; text-align: left; font-size: 1.15rem; line-height: 1.7; }
+.ds-scroll h2 { font-family: 'Cinzel', serif; color: var(--ds-gold); letter-spacing: 3px; margin-top: 4rem; }
+.ds-scroll h4 { font-family: 'Cinzel', serif; font-size: 1.05rem; letter-spacing: 2px; margin-top: 2rem; }
+.ds-scroll code { color: var(--ds-gold); }
+
+/* Code blocks: C# and TS back to back */
+.ds-pair { display: flex; flex-direction: column; gap: 0.75rem; margin: 1rem 0 1.5rem; }
+.ds-code { border: 1px solid var(--ds-border); background: rgba(0, 0, 0, 0.35); }
+:root[data-bs-theme="light"] .ds-code { background: rgba(0, 0, 0, 0.04); }
+.ds-code.cs { border-left: 3px solid #9b4dca; }
+.ds-code.ts { border-left: 3px solid #3178c6; }
+.ds-code-label {
+    font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 14px; border-bottom: 1px solid var(--ds-border); opacity: 0.8;
+}
+.ds-code pre { margin: 0; padding: 14px; font-size: 0.85rem; line-height: 1.5; }
+.ds-code pre code { color: var(--ds-text); }
+
+/* Warnings and tips */
+.ds-omen { border: 1px solid var(--ds-border); border-left: 3px solid var(--ds-gold); padding: 12px 18px; margin: 1.5rem 0; background: rgba(194, 161, 94, 0.05); }
+.ds-top { text-align: right; font-size: 0.9rem; opacity: 0.7; }
+.ds-top a { color: var(--ds-gold); }
+.ds-scroll a.ds-turn { color: var(--ds-gold); }
+
+/* ----- CHAPTER STEP BAR (js/chapter-steps.js) ----- */
+.ds-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 2.5rem; max-width: 960px; }
+.ds-step {
+    font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px; text-decoration: none;
+    border: 1px solid var(--ds-border); padding: 6px 12px; color: var(--ds-text); opacity: 0.85;
+}
+a.ds-step:hover { border-color: var(--ds-gold); color: var(--ds-gold); opacity: 1; }
+.ds-step.current { border-color: var(--ds-gold); background: var(--ds-gold); color: #000; opacity: 1; }
+.ds-step.locked { opacity: 0.35; cursor: not-allowed; }
+.ds-step.cursed { border-style: dashed; }

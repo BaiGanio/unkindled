@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unkindled | Challenge I [0]</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Cinzel for headings, EB Garamond for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/common.css?v=4">
+    <!-- Blade (language) picker: runs early so the page does not flash both languages -->
+    <script src="../../js/blade.js?v=2"></script>
+
+    <link rel="stylesheet" href="../../css/challenge.css?v=2">
+</head>
+<body>
+    <a id="top"></a>
+    <audio id="bg-music" loop>
+        <source src="../../sounds/music-file.mp3" type="audio/mpeg">
+    </audio>
+    <div class="d-flex">
+        <div id="content">
+            <nav class="ds-horizontal-nav mb-5">
+                <div class="ds-nav-container">
+                    <a href="../../index.html" class="ds-nav-link ds-nav-home" title="Return to Bonfire">🔥 Return to Bonfire</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-first-ember" class="ds-nav-link">The First Ember</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#dockerfile" class="ds-nav-link">Dockerfile</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#awakening" class="ds-nav-link">Awakening</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#cleansing" class="ds-nav-link">Cleansing the Ash</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#choices" class="ds-nav-link">Choices Of Destiny</a>
+                </div>
+            </nav>
+
+            <div class="container py-5">
+                <!-- Header Section -->
+                <div class="text-center mb-5 fade-in-up">
+                    <h1 class="intro-title ds-gold-glow mb-0">🚀 Challenge I [0]</h1>
+                    <h2 class="h4 italic color-gold" style="font-family: 'Cinzel'; letter-spacing: 4px;">Containerizing a Console App</h2>
+                    <div class="ds-divider"></div>
+                    <p class="italic">A chronicle describing how one may imprison a mortal console application inside a Docker container.<br>A ritual as old as the <b>First Flame 🔥</b>.<br>Two blades. One trial. Choose yours below.</p>
+                </div>
+
+                <!-- Chapter steps: filled by js/chapter-steps.js -->
+                <nav class="ds-steps" data-chapter="I" data-current="0" aria-label="Chapter I steps"></nav>
+
+                <!-- Blade picker: shows only the chosen language below -->
+                <div class="ds-blade-picker text-center mb-5" role="tablist" aria-label="Choose your blade">
+                    <p class="italic mb-2">Choose your blade, Unkindled.</p>
+                    <button type="button" class="ds-button ds-blade" data-blade="cs" role="tab">⚔️ C#</button>
+                    <button type="button" class="ds-button ds-blade" data-blade="ts" role="tab">🟦 TypeScript</button>
+                </div>
+
+                <div class="ds-scroll">
+
+                    <h2>📘 Highlights</h2>
+                    <h4>🏗️ Project structure</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">📂 The map · ⚔️ C#</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    └── 📂 Console/
+        ├── 📄 Console.Docker.csproj
+        ├── 🐳 Dockerfile
+        ├── 🪐 Planet.cs
+        ├── 📄 planets.json
+        └── 📄 Program.cs</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">📂 The map · 🟦 TypeScript</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    └── 📂 Console.ts/
+        ├── 📄 package.json
+        ├── 📄 tsconfig.json
+        ├── 🐳 Dockerfile
+        ├── 🪐 Planet.ts
+        ├── 📄 planets.json
+        └── 📄 Program.ts</code></pre></div>
+                    </div>
+
+                    <h4>⚡ You shall learn to</h4>
+                    <ul>
+                        <li>Create a console app via CLI (.NET or Node)</li>
+                        <li>Forge a multi-stage Docker image</li>
+                        <li>Summon a container that prints the archaic knowledge of the celestial bodies</li>
+                        <li>Walk the path of build, run, and despair</li>
+                        <li>Cleanse the remnants of your failures</li>
+                        <li>⏱️ Estimated suffering: <b>6.1 minutes</b> per blade. He-he ;/</li>
+                    </ul>
+
+                    <div class="ds-omen">
+                        <b>❗ A Warning to the Unkindled</b><br>
+                        <span class="cs-only">⚔️ C# — Console apps are <b>forsaken</b> by built-in Docker support in .NET. Thus, you must rely on the ancient rite of the <b>Dockerfile</b>. Ensure your <code>.csproj</code> binds itself to <code>net8.0</code>.</span>
+                        <span class="ts-only">🟦 TypeScript — Node does not speak TypeScript in the vessel. You must first <b>compile</b> it to JavaScript with <code>tsc</code>. Ensure you wield <b>Node 26</b> &amp; <b>TypeScript 7</b>.</span>
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-first-ember">🎇 The First Ember</h2>
+                    <h4>I. Conjure a new console artifact &amp; place yourself in it</h4>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>mkdir 1warm-up
+cd 1warm-up
+dotnet new console -n Console.Docker -o Console
+cd Console</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>mkdir 1warm-up
+cd 1warm-up
+mkdir Console.ts
+cd Console.ts
+npm init -y
+npm install --save-dev typescript @types/node</code></pre></div>
+                    </div>
+
+                    <h4>II. Inscribe the runes of power</h4>
+                    <p>1. Make sure the Artifact of The Ancients called <a class="ds-turn" href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/1warm-up/Console/planets.json" target="_blank">planets.json</a> is in your pocket.</p>
+                    <p>2. Create the model to bind the ancient artifact.</p>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Planet</div><pre><code>public class Planet
+{
+    public int? PlanetID { get; set; }
+    public string? Name { get; set; }
+    public double? MassEarths { get; set; }
+    public double? RadiusKm { get; set; }
+    public double? DistanceAU { get; set; }
+    public bool? HasRings { get; set; }
+    public string? Atmosphere { get; set; }
+    public string? DiscoveredBy { get; set; }
+    public int? DiscoveryYear { get; set; }
+    public string? ImgUrl { get; set; }
+}
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Planet</div><pre><code>export interface Planet {
+    PlanetID?: number | null;
+    Name?: string | null;
+    MassEarths?: number | null;
+    RadiusKm?: number | null;
+    DistanceAU?: number | null;
+    HasRings?: boolean | null;
+    Atmosphere?: string | null;
+    DiscoveredBy?: string | null;
+    DiscoveryYear?: number | null;
+    ImgUrl?: string | null;
+}
+</code></pre></div>
+                    </div>
+                    <p>3. <span class="cs-only">Replace <code>Program.cs</code></span><span class="ts-only">Create <code>Program.ts</code></span> with:</p>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Program</div><pre><code>using System.Text.Json;
+
+string json = File.ReadAllText("planets.json");
+List&lt;Planet&gt;? planets = JsonSerializer.Deserialize&lt;List&lt;Planet&gt;&gt;(json);
+
+Console.WriteLine(new string('-', 90));
+// Column headers
+Console.WriteLine(
+    $"{ "ID",-4}  " +
+    $"{ "Name",-10}  " +
+    $"{ "Mass(E)",-8}  " +
+    $"{ "Radius(km)",-12}  " +
+    $"{ "Dist(AU)",-8}  " +
+    $"{ "Rings",-6}  " +
+    $"{ "Atmosphere",-30}"
+    // $"{ "Discovered By",-20}  " +
+    // $"{ "Year",-6}"
+);
+
+Console.WriteLine(new string('-', 90));
+
+foreach (var p in planets)
+{
+    Console.WriteLine(
+        $"{p.PlanetID,-4}  " +
+        $"{p.Name,-10}  " +
+        $"{p.MassEarths,-8:0.###}  " +
+        $"{p.RadiusKm,-12:0.##}  " +
+        $"{p.DistanceAU,-8:0.##}  " +
+        $"{(p.HasRings.Value ? "Yes" : "No"),-6}  " +
+        $"{p.Atmosphere,-30}"
+        // $"{(p.DiscoveredBy ?? "Unknown"),-20}  " +
+        // $"{(p.DiscoveryYear?.ToString() ?? "----"),-6}"
+    );
+}
+Console.WriteLine(new string('-', 90));</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Program</div><pre><code>import { readFileSync } from "node:fs";
+import type { Planet } from "./Planet.ts";
+
+const json = readFileSync("planets.json", "utf8");
+const planets: Planet[] = JSON.parse(json);
+
+// Like C# "0.###": round to max N decimals, drop trailing zeros
+const num = (v: number | null | undefined, d: number) =&gt; String(Number((v ?? 0).toFixed(d)));
+
+console.log("-".repeat(90));
+// Column headers
+console.log(
+    `${"ID".padEnd(4)}  ` +
+    `${"Name".padEnd(10)}  ` +
+    `${"Mass(E)".padEnd(8)}  ` +
+    `${"Radius(km)".padEnd(12)}  ` +
+    `${"Dist(AU)".padEnd(8)}  ` +
+    `${"Rings".padEnd(6)}  ` +
+    `${"Atmosphere".padEnd(30)}`
+    // `${"Discovered By".padEnd(20)}  ` +
+    // `${"Year".padEnd(6)}`
+);
+
+console.log("-".repeat(90));
+
+for (const p of planets) {
+    console.log(
+        `${String(p.PlanetID).padEnd(4)}  ` +
+        `${(p.Name ?? "").padEnd(10)}  ` +
+        `${num(p.MassEarths, 3).padEnd(8)}  ` +
+        `${num(p.RadiusKm, 2).padEnd(12)}  ` +
+        `${num(p.DistanceAU, 2).padEnd(8)}  ` +
+        `${(p.HasRings ? "Yes" : "No").padEnd(6)}  ` +
+        `${(p.Atmosphere ?? "").padEnd(30)}`
+        // `${(p.DiscoveredBy ?? "Unknown").padEnd(20)}  ` +
+        // `${(p.DiscoveryYear?.toString() ?? "----").padEnd(6)}`
+    );
+}
+console.log("-".repeat(90));</code></pre></div>
+                    </div>
+                    <p>4. Bind the project. <span class="cs-only"><code>.csproj</code> copies <code>planets.json</code> to the output.</span><span class="ts-only"><code>tsconfig.json</code> tells <code>tsc</code> where to forge the <code>.js</code>.</span></p>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Project</div><pre><code>&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+
+    &lt;!-- code omitted for bravery --&gt;
+
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;None Update="planets.json"&gt;
+      &lt;CopyToOutputDirectory&gt;Always&lt;/CopyToOutputDirectory&gt;
+    &lt;/None&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Project</div><pre><code>// package.json  (code omitted for bravery)
+{
+  "type": "module",
+  "scripts": { "build": "tsc", "start": "node dist/Program.js" }
+}
+
+// tsconfig.json
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "rootDir": ".",
+    "outDir": "dist",
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["*.ts"]
+}</code></pre></div>
+                    </div>
+
+                    <h4>III. Invoke the spell &amp; see the omen</h4>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>dotnet run</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>npm run build
+npm start</code></pre></div>
+                    </div>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The omen · same for both blades</div><pre><code>------------------------------------------------------------------------------------------
+ID    Name        Mass(E)   Radius(km)    Dist(AU)  Rings   Atmosphere                    
+------------------------------------------------------------------------------------------
+1     Mercury     0.055     2439.7        0.39      No      Oxygen, Sodium, Hydrogen      
+2     Venus       0.815     6051.8        0.72      No      CO2, Nitrogen                 
+3     Earth       1         6371          1         No      Nitrogen, Oxygen              
+4     Mars        0.107     3389.5        1.52      No      CO2, Nitrogen, Argon          
+5     Jupiter     317.8     69911         5.2       Yes     Hydrogen, Helium              
+6     Saturn      95.16     58232         9.58      Yes     Hydrogen, Helium              
+7     Uranus      14.54     25362         19.22     Yes     Hydrogen, Helium, Methane     
+8     Neptune     17.15     24622         30.05     Yes     Hydrogen, Helium, Methane     
+------------------------------------------------------------------------------------------</code></pre></div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="dockerfile">🐳 Dockerfile Explained</h2>
+                    <h4>Create a file named <code>Dockerfile</code> inside the project directory</h4>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+WORKDIR /Console
+
+# Copy everything
+COPY . ./
+# Restore as distinct layers
+RUN dotnet restore
+# Build and publish a release. This command will compiles the app into the out folder.
+RUN dotnet publish -c Release -o out
+
+# Build runtime image
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+WORKDIR /Console
+COPY --from=build-env /Console/out .
+ENTRYPOINT ["dotnet", "Console.Docker.dll"]</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Dockerfile</div><pre><code>FROM node:26-slim AS build-env
+WORKDIR /Console
+
+# Copy the package files first, so npm ci is cached as its own layer
+COPY package.json package-lock.json ./
+# Restore the tools (TypeScript compiler)
+RUN npm ci
+# Copy everything else
+COPY . ./
+# Compile TypeScript into the dist folder
+RUN npm run build
+
+# Build runtime image (no compiler, no node_modules)
+FROM node:26-slim AS runtime
+WORKDIR /Console
+COPY --from=build-env /Console/package.json .
+COPY --from=build-env /Console/dist ./dist
+COPY --from=build-env /Console/planets.json .
+ENTRYPOINT ["node", "dist/Program.js"]</code></pre></div>
+                    </div>
+
+                    <h4>1️⃣ Stage 1 — The Build Environment</h4>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+WORKDIR /Console
+
+# Copy everything
+COPY . ./
+# Restore as distinct layers
+RUN dotnet restore
+# Build and publish a release. This command will compiles the app into the out folder.
+RUN dotnet publish -c Release -o out</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>FROM node:26-slim AS build-env
+WORKDIR /Console
+
+# Copy the package files first, so npm ci is cached as its own layer
+COPY package.json package-lock.json ./
+# Restore the tools (TypeScript compiler)
+RUN npm ci
+# Copy everything else
+COPY . ./
+# Compile TypeScript into the dist folder
+RUN npm run build</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>What’s happening here?
+                            <ul>
+                                <li class="cs-only">⚔️ You start from the .NET SDK image. It holds the compiler, build tools, NuGet.</li>
+                                <li class="ts-only">🟦 You start from the Node image. It holds Node and npm.</li>
+                                <li><span class="cs-only"><code>dotnet restore</code></span><span class="ts-only"><code>npm ci</code></span> downloads all packages.</li>
+                                <li><span class="cs-only"><code>dotnet publish</code> compiles your app into <code>out</code>.</span><span class="ts-only"><code>npm run build</code> compiles your app into <code>dist</code>.</span></li>
+                                <li class="ts-only">🟦 You copy <code>package.json</code> first. Docker caches <code>npm ci</code>, so a code change does not download all again.</li>
+                            </ul>
+                        </li>
+                        <li>Why do this in a separate stage?
+                            <ul>
+                                <li>Because the tools are heavy. <span class="cs-only">The .NET SDK.</span><span class="ts-only">The TypeScript compiler. All of <code>node_modules</code>.</span></li>
+                                <li>You need them only to build the app — not to run it.</li>
+                                <li>Keep only the compiled output for clean, optimized images.</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4>2️⃣ Stage 2 — The Runtime Environment</h4>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code># Build runtime image
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+WORKDIR /Console
+COPY --from=build-env /Console/out .
+ENTRYPOINT ["dotnet", "Console.Docker.dll"]</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code># Build runtime image (no compiler, no node_modules)
+FROM node:26-slim AS runtime
+WORKDIR /Console
+COPY --from=build-env /Console/package.json .
+COPY --from=build-env /Console/dist ./dist
+COPY --from=build-env /Console/planets.json .
+ENTRYPOINT ["node", "dist/Program.js"]</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>What’s happening here?
+                            <ul>
+                                <li class="cs-only">⚔️ You switch to the .NET runtime image. It has no SDK.</li>
+                                <li class="ts-only">🟦 You start a clean Node image. It has no compiler and no <code>node_modules</code>.</li>
+                                <li>You copy only the compiled output (and <code>planets.json</code>) from the first stage.</li>
+                                <li>You set the entry point to run your app.</li>
+                            </ul>
+                        </li>
+                        <li>Why is this good?
+                            <ul>
+                                <li>Your final image becomes smaller, faster to build, more secure, easier to deploy.</li>
+                                <li>Multi-stage builds produce slimmer, cleaner, production-ready images.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="awakening">😴 Awakening</h2>
+                    <h4>1️⃣ Path 1 — Nameless vessel</h4>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker build -t planetarium-image -f Dockerfile .
+docker run -it --rm planetarium-image</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker build -t planetarium-ts-image -f Dockerfile .
+docker run -it --rm planetarium-ts-image</code></pre></div>
+                    </div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        <code>-it</code> allows stopping the running process with <b>Ctrl+C</b>.<br>
+                        <code>--rm</code> removes the container automatically afterward.<br>
+                        Hence, no chance to name the vessel.
+                    </div>
+                    <h4>2️⃣ Path 2 — Forge a named container</h4>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker create --name planetarium planetarium-image
+docker start -a planetarium</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker create --name planetarium-ts planetarium-ts-image
+docker start -a planetarium-ts</code></pre></div>
+                    </div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        <code>-a</code> attaches you to the vessel, so its words reach your terminal.
+                    </div>
+                    <h4>🎨 Vision appears</h4>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision · same for both blades</div><pre><code>------------------------------------------------------------------------------------------
+ID    Name        Mass(E)   Radius(km)    Dist(AU)  Rings   Atmosphere                    
+------------------------------------------------------------------------------------------
+1     Mercury     0.055     2439.7        0.39      No      Oxygen, Sodium, Hydrogen      
+2     Venus       0.815     6051.8        0.72      No      CO2, Nitrogen                 
+3     Earth       1         6371          1         No      Nitrogen, Oxygen              
+4     Mars        0.107     3389.5        1.52      No      CO2, Nitrogen, Argon          
+5     Jupiter     317.8     69911         5.2       Yes     Hydrogen, Helium              
+6     Saturn      95.16     58232         9.58      Yes     Hydrogen, Helium              
+7     Uranus      14.54     25362         19.22     Yes     Hydrogen, Helium, Methane     
+8     Neptune     17.15     24622         30.05     Yes     Hydrogen, Helium, Methane     
+------------------------------------------------------------------------------------------</code></pre></div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="cleansing">🧹 Cleansing the Ash</h2>
+                    <p class="italic">When your journey ends.</p>
+                    
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker stop planetarium
+docker rm planetarium
+docker rmi planetarium-image</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker stop planetarium-ts
+docker rm planetarium-ts
+docker rmi planetarium-ts-image</code></pre></div>
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="choices">🌷 Choices Of Destiny</h2>
+                    <p>Congrats! You have endured the trial.<br>
+                    Your soul, once that of a mere Pawn, now glimmers with the faint light of a Knight.</p>
+                    <h4>🏠 Your journey walks you to a lonely workstation. Fragments of two ancient scrolls await in front of you.</h4>
+                    <p><b>📜 Scroll I - The First Docker Challenges</b><br>
+                    If you wish to bind a mighty SQL Server within a Docker vessel:<br>
+                    <a class="ds-turn" href="c1-1.html">→ Turn to Challenge I [1]</a> (fragment 1/3)</p>
+                    <p><b>📜 Scroll II - Easy Or Not?</b><br>
+                    If you seek to containerize a Web App:<br>
+                    <span class="opacity-50">→ Turn to Challenge II [0] — not yet forged</span> (fragment 1/3)</p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-5 pt-5 text-center">
+                    <div class="ds-divider"></div>
+                    <p class="page-number">Page [10]</p>
+                    <a href="../../index.html" class="ds-button mt-3">Return to Bonfire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="../../js/audio.js"></script>
+    <script src="../../js/code-copy.js?v=2"></script>
+    <script src="../../js/chapter-steps.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+[
+  {
+    "PlanetID": 1,
+    "Name": "Mercury",
+    "MassEarths": 0.055,
+    "RadiusKm": 2439.7,
+    "DistanceAU": 0.39,
+    "HasRings": false,
+    "Atmosphere": "Oxygen, Sodium, Hydrogen",
+    "DiscoveredBy": null,
+    "DiscoveryYear": null,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/18_mercury_new.png"
+  },
+  {
+    "PlanetID": 2,
+    "Name": "Venus",
+    "MassEarths": 0.815,
+    "RadiusKm": 6051.8,
+    "DistanceAU": 0.72,
+    "HasRings": false,
+    "Atmosphere": "CO2, Nitrogen",
+    "DiscoveredBy": null,
+    "DiscoveryYear": null,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/27_venus_jg.png"
+  },
+  {
+    "PlanetID": 3,
+    "Name": "Earth",
+    "MassEarths": 1.0,
+    "RadiusKm": 6371.0,
+    "DistanceAU": 1.0,
+    "HasRings": false,
+    "Atmosphere": "Nitrogen, Oxygen",
+    "DiscoveredBy": null,
+    "DiscoveryYear": null,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/17_earth.png"
+  },
+  {
+    "PlanetID": 4,
+    "Name": "Mars",
+    "MassEarths": 0.107,
+    "RadiusKm": 3389.5,
+    "DistanceAU": 1.52,
+    "HasRings": false,
+    "Atmosphere": "CO2, Nitrogen, Argon",
+    "DiscoveredBy": null,
+    "DiscoveryYear": null,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/19_mars.png"
+  },
+  {
+    "PlanetID": 5,
+    "Name": "Jupiter",
+    "MassEarths": 317.8,
+    "RadiusKm": 69911,
+    "DistanceAU": 5.2,
+    "HasRings": true,
+    "Atmosphere": "Hydrogen, Helium",
+    "DiscoveredBy": "Galileo Galilei",
+    "DiscoveryYear": 1610,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/16_jupiter_new.png"
+  },
+  {
+    "PlanetID": 6,
+    "Name": "Saturn",
+    "MassEarths": 95.16,
+    "RadiusKm": 58232,
+    "DistanceAU": 9.58,
+    "HasRings": true,
+    "Atmosphere": "Hydrogen, Helium",
+    "DiscoveredBy": "Galileo Galilei",
+    "DiscoveryYear": 1610,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/28_saturn.png"
+  },
+  {
+    "PlanetID": 7,
+    "Name": "Uranus",
+    "MassEarths": 14.54,
+    "RadiusKm": 25362,
+    "DistanceAU": 19.22,
+    "HasRings": true,
+    "Atmosphere": "Hydrogen, Helium, Methane",
+    "DiscoveredBy": "William Herschel",
+    "DiscoveryYear": 1781,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/29_uranus.png"
+  },
+  {
+    "PlanetID": 8,
+    "Name": "Neptune",
+    "MassEarths": 17.15,
+    "RadiusKm": 24622,
+    "DistanceAU": 30.05,
+    "HasRings": true,
+    "Atmosphere": "Hydrogen, Helium, Methane",
+    "DiscoveredBy": "Urbain Le Verrier",
+    "DiscoveryYear": 1846,
+    "ImgUrl": "https://solarsystem.nasa.gov/system/feature_items/images/30_neptune.png"
+  }
+]

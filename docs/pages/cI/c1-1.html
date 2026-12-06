@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unkindled | Challenge I [1]</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Cinzel for headings, EB Garamond for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/common.css?v=4">
+    <!-- Blade (language) picker: runs early so the page does not flash both languages -->
+    <script src="../../js/blade.js?v=2"></script>
+
+    <link rel="stylesheet" href="../../css/challenge.css?v=2">
+</head>
+<body>
+    <a id="top"></a>
+    <audio id="bg-music" loop>
+        <source src="../../sounds/music-file.mp3" type="audio/mpeg">
+    </audio>
+    <div class="d-flex">
+        <div id="content">
+            <nav class="ds-horizontal-nav mb-5">
+                <div class="ds-nav-container">
+                    <a href="../../index.html" class="ds-nav-link ds-nav-home" title="Return to Bonfire">🔥 Return to Bonfire</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#quick-summon" class="ds-nav-link">Quick Summon</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#dockerfile" class="ds-nav-link">Dockerfile</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#awakening" class="ds-nav-link">Awakening</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#cleansing" class="ds-nav-link">Cleansing the Ash</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#choices" class="ds-nav-link">Choices Of Destiny</a>
+                </div>
+            </nav>
+
+            <div class="container py-5">
+                <!-- Header Section -->
+                <div class="text-center mb-5 fade-in-up">
+                    <h1 class="intro-title ds-gold-glow mb-0">🚀 Challenge I [1]</h1>
+                    <h2 class="h4 italic color-gold" style="font-family: 'Cinzel'; letter-spacing: 4px;">Containerize &amp; Run SQL Server</h2>
+                    <div class="ds-divider"></div>
+                    <p class="italic">Every console needs a memory older than itself.<br>Here you shall wake an ancient keeper of records — <b>SQL Server 🗄️</b> — and bind it inside a vessel.<br>⚔️ 🟦 Same ritual for both blades. No code. Only Docker.</p>
+                </div>
+
+                <!-- Chapter steps: filled by js/chapter-steps.js -->
+                <nav class="ds-steps" data-chapter="I" data-current="1" aria-label="Chapter I steps"></nav>
+
+                <div class="ds-scroll">
+
+                    <h2>📘 Highlights</h2>
+                    <h4>🏗️ Project structure</h4>
+                    <div class="ds-code "><div class="ds-code-label">📂 The map</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    └── 📂 mssql/
+        └── 🐳 sql.Dockerfile</code></pre></div>
+
+                    <h4>⚡ You shall learn to</h4>
+                    <ul>
+                        <li>Pull an image from a registry</li>
+                        <li>Summon a SQL Server container in two ways: quick &amp; forged</li>
+                        <li>Bind it to a Docker network, so other vessels can find it</li>
+                        <li>Keep its memory in a volume, so data survives a restart</li>
+                        <li>Check that the keeper is awake</li>
+                        <li>Cleanse the remnants of your failures</li>
+                        <li>⏱️ Estimated suffering: <b>4 minutes</b>. Plus the download. He-he ;/</li>
+                    </ul>
+
+                    <div class="ds-omen">
+                        <b>❗ A Warning to the Unkindled</b><br>
+                        Docker must be running. Check with <code>docker info</code>.<br>
+                        The image is big (~2 GB). The first pull takes a while. Be patient, the flame waits.<br>
+                        🍎 <b>Apple silicon (M1/M2/M3…)</b>: SQL Server is built for Intel/AMD chips. Docker Desktop runs it with emulation (Rosetta). You will see <code>WARNING: The requested image's platform (linux/amd64) does not match…</code> — that is fine, the keeper still wakes. To silence it, add <code>--platform linux/amd64</code> to <code>docker run</code>.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-path">🔗 The Path — a shared network</h2>
+                    <p>Vessels can only see each other when they share a network. Later, your console app will look for SQL Server by its <b>name</b>. So you prepare the path first.</p>
+                    <h4>I. Create the shared network</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker network create unkindled-shared-network</code></pre></div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        If Docker says the network <b>already exists</b> — good. The path is open. Move on.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="quick-summon">🎇 Path 1 — Quick Summon</h2>
+                    <p class="italic">The fast way. No files. One command.</p>
+                    <h4>I. Pull the SQL Server image</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker pull mcr.microsoft.com/mssql/server:2022-latest</code></pre></div>
+                    <h4>II. Create &amp; run a named SQL Server container</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=P@ssw0rd" \
+  -p 1434:1433 \
+  --name standalone-mssql-server \
+  --network unkindled-shared-network \
+  -v standalone_mssql_server_data:/var/opt/mssql \
+  -d mcr.microsoft.com/mssql/server:2022-latest</code></pre></div>
+                    <ul>
+                        <li>What’s happening here?
+                            <ul>
+                                <li><code>-e</code> — sets an environment variable. You accept the license and set the <code>sa</code> (admin) password.</li>
+                                <li><code>-p 1434:1433</code> — port <b>1434</b> on your machine leads to port <b>1433</b> inside the vessel.</li>
+                                <li><code>--name</code> — the vessel’s true name. Other vessels call it by this name.</li>
+                                <li><code>--network</code> — puts it on the path you prepared.</li>
+                                <li><code>-v</code> — a volume. The database files live here and survive when the vessel dies.</li>
+                                <li><code>-d</code> — detached. It runs in the background.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="ds-omen">
+                        <b>❗ Choose one path</b><br>
+                        Path 1 and Path 2 use the same name and port. Walk only one. If you want to try both, do <a class="ds-turn" href="#cleansing">Cleansing the Ash</a> between them.<br>
+                        <b>🪟 Windows PowerShell:</b> replace the <code>\</code> line endings with a backtick <code>`</code>, or put the command on one line.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="dockerfile">🐳 Path 2 — Forge your own image</h2>
+                    <p class="italic">The slow way. You write the recipe yourself. This is how real vessels are forged.</p>
+                    <h4>I. Create a folder &amp; place yourself in it</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Shell</div><pre><code>mkdir -p 1warm-up/mssql
+cd 1warm-up/mssql</code></pre></div>
+                    <h4>II. Create a file named <code>sql.Dockerfile</code></h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 sql.Dockerfile</div><pre><code># Use official SQL Server image
+FROM mcr.microsoft.com/mssql/server:2022-latest
+
+# Set required environment variables
+ENV ACCEPT_EULA=Y
+ENV MSSQL_SA_PASSWORD=P@ssw0rd
+
+# SQL Server listens on 1433 inside the container.
+# The host port is picked at "docker run -p &lt;host&gt;:1433".
+EXPOSE 1433
+
+# Default command to run SQL Server
+CMD ["/opt/mssql/bin/sqlservr"]</code></pre></div>
+                    <ul>
+                        <li>What’s happening here?
+                            <ul>
+                                <li><code>FROM</code> — start from Microsoft’s SQL Server image.</li>
+                                <li><code>ENV</code> — bake the license and password into the image. No <code>-e</code> needed at run.</li>
+                                <li><code>EXPOSE</code> — a note for humans: the vessel listens on 1433.</li>
+                                <li><code>CMD</code> — what runs when the vessel wakes.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h4>III. Build the image &amp; run the container</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker build -f sql.Dockerfile -t standalone-mssql-server-image .
+docker run -p 1434:1433 \
+  --name standalone-mssql-server \
+  --network unkindled-shared-network \
+  -v standalone_mssql_server_data:/var/opt/mssql \
+  -d standalone-mssql-server-image</code></pre></div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        <code>-f</code> names the recipe file. The <code>.</code> at the end means "the files are here".
+                    </div>
+                    <div class="ds-omen">
+                        <b>📜 A secret of the Ancients</b><br>
+                        Never bake a real password into an image. Anyone with the image can read it. Here it is fine — this is a training ground. In the later trials you will meet <b>Secrets</b>.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="awakening">😴 Awakening — is the keeper alive?</h2>
+                    <h4>I. Look at the vessel</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker ps --filter name=standalone-mssql-server</code></pre></div>
+                    <h4>II. Listen to its words</h4>
+                    <p>SQL Server needs ~15–30 seconds to wake. Wait for the line <code>SQL Server is now ready for client connections</code>.</p>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker logs standalone-mssql-server</code></pre></div>
+                    <h4>III. Ask the keeper a question</h4>
+                    <p>The image carries its own tool, <code>sqlcmd</code>. You run it <b>inside</b> the vessel with <code>docker exec</code>.</p>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker exec -it standalone-mssql-server /opt/mssql-tools18/bin/sqlcmd \
+  -S localhost -U sa -P "P@ssw0rd" -C \
+  -Q "SELECT @@VERSION"</code></pre></div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        <code>-C</code> trusts the server’s self-made certificate. Without it, <code>sqlcmd</code> refuses to talk.<br>
+                        You can also connect from your machine with a GUI tool (Azure Data Studio, DBeaver, VS Code + SQL Server extension): server <code>localhost,1434</code>, user <code>sa</code>, password <code>P@ssw0rd</code>.
+                    </div>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision</div><pre><code>Microsoft SQL Server 2022 (RTM-CU…) - 16.0.… (X64)
+	…
+	Developer Edition (64-bit) on Linux (Ubuntu 22.04…) &lt;X64&gt;
+
+(1 rows affected)</code></pre></div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="cleansing">🧹 Cleansing the Ash</h2>
+                    <p class="italic">When your journey ends. ❗ Keep the network if you go on to the next trial.</p>
+                    <h4>I. Stop &amp; remove the container</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker stop standalone-mssql-server
+docker rm standalone-mssql-server</code></pre></div>
+                    <h4>II. Remove the image (only Path 2)</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker rmi standalone-mssql-server-image</code></pre></div>
+                    <h4>III. Remove the volume (this deletes the data)</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker volume ls
+docker volume rm standalone_mssql_server_data</code></pre></div>
+                    <h4>IV. Remove the network (at the very end of the chapter)</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker network ls
+docker network rm unkindled-shared-network</code></pre></div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="choices">🌷 Choices Of Destiny</h2>
+                    <p>Congrats! If you travelled so far, you have achieved still nothing, besides a quick walk in the park. ;/<br>
+                    Yet the keeper of records is awake. And it remembers nothing… yet.</p>
+                    <h4>🏠 You approach a workstation. Parts of two ancient scrolls lie in front of you.</h4>
+                    <p><b>📜 Scroll I - The First Docker Challenges</b> (fragment 2/4)<br>
+                    If you choose to wake SQL Server with a ready-to-use database of the celestial bodies:<br>
+                    <span class="opacity-50">→ Turn to Challenge I [2] — not yet forged</span></p>
+                    <p><b>📜 Scroll 0 - The Way Back</b><br>
+                    If your console vessel still feels weak:<br>
+                    <a class="ds-turn" href="c1-0.html">→ Return to Challenge I [0]</a></p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-5 pt-5 text-center">
+                    <div class="ds-divider"></div>
+                    <p class="page-number">Page [11]</p>
+                    <a href="../../index.html" class="ds-button mt-3">Return to Bonfire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="../../js/audio.js"></script>
+    <script src="../../js/code-copy.js?v=2"></script>
+    <script src="../../js/chapter-steps.js?v=1"></script>
+</body>
+</html>

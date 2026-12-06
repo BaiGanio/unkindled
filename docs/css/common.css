@@ -63,3 +63,24 @@
     font-style: italic;
     opacity: 0.6;
 }
+
+
+/* ----- COPY BUTTONS (js/code-copy.js) ----- */
+.ds-code-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ds-copy {
+    background: transparent; border: 1px solid var(--ds-border); color: var(--ds-gold);
+    font-size: 0.85rem; line-height: 1; padding: 4px 8px; cursor: pointer; opacity: 0.7;
+}
+.ds-copy:hover, .ds-copy:focus-visible { opacity: 1; border-color: var(--ds-gold); }
+.ds-copy.done { opacity: 1; }
+
+/* ----- NAVBAR: always reachable, "Return to Bonfire" first ----- */
+.ds-horizontal-nav { position: sticky; top: 0; z-index: 1000; background: rgba(10, 10, 10, 0.92); backdrop-filter: blur(4px); }
+:root[data-bs-theme="light"] .ds-horizontal-nav { background: rgba(245, 240, 230, 0.92); }
+.ds-nav-container { flex-wrap: wrap; row-gap: 4px; }
+.ds-nav-link { white-space: nowrap; padding: 10px 14px; letter-spacing: 3px; }
+.ds-nav-home { color: var(--ds-gold); }
+@media (max-width: 768px) {
+    .ds-nav-link { padding: 6px 10px; letter-spacing: 2px; font-size: 0.75rem; }
+    .ds-v-divider { display: none; }
+}
