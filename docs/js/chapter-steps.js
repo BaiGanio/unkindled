@@ -9,7 +9,7 @@
             { id: '2', label: 'I [2]', title: 'SQL Server + init DB', href: 'c1-2.html' },
             { id: '3', label: 'I [3]', title: 'Consume DB via console', href: 'c1-3.html' },
             { id: 'skull', label: '☠️', title: 'Minimal API + DB seed — optional… or is it?', href: 'c1-skull.html', cursed: true },
-            { id: 'boss', label: '💀 Boss', title: 'Omen of the Lost World', href: null },
+            { id: 'boss', label: '💀 Boss', title: 'Omen of the Lost World', href: 'c1-boss.html' },
         ],
     };
 

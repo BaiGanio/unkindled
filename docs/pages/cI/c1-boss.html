@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unkindled | Challenge I · Boss Fight</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Cinzel for headings, EB Garamond for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/common.css?v=4">
+    <!-- Blade (language) picker: runs early so the page does not flash both languages -->
+    <script src="../../js/blade.js?v=2"></script>
+
+    <link rel="stylesheet" href="../../css/challenge.css?v=3">
+</head>
+<body>
+    <a id="top"></a>
+    <audio id="bg-music" loop>
+        <source src="../../sounds/music-file.mp3" type="audio/mpeg">
+    </audio>
+    <div class="d-flex">
+        <div id="content">
+            <nav class="ds-horizontal-nav mb-5">
+                <div class="ds-nav-container">
+                    <a href="../../index.html" class="ds-nav-link ds-nav-home" title="Return to Bonfire">🔥 Return to Bonfire</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-first-ember" class="ds-nav-link">The First Ember</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-fight" class="ds-nav-link">The Fight</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#dockerfile" class="ds-nav-link">The Vessel</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#cleansing" class="ds-nav-link">Cleansing the Ash</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#choices" class="ds-nav-link">Choices Of Destiny</a>
+                </div>
+            </nav>
+
+            <div class="container py-5">
+                <!-- Header Section -->
+                <div class="text-center mb-5 fade-in-up">
+                    <h1 class="intro-title ds-gold-glow mb-0">💀 Boss Fight</h1>
+                    <h2 class="h4 italic color-gold" style="font-family: 'Cinzel'; letter-spacing: 4px;">Omen of the Lost World</h2>
+                    <div class="ds-divider"></div>
+                    <p class="italic">THE SKIES ARE TREMBLING, UNKINDLED…<br>An omen hangs above the realm. It asks one question: <b>how wide are the skies?</b><br>Answer with your blade. Answer with the whole truth. Two blades. Choose yours below.</p>
+                </div>
+
+                <!-- Chapter steps: filled by js/chapter-steps.js -->
+                <nav class="ds-steps" data-chapter="I" data-current="boss" aria-label="Chapter I steps"></nav>
+
+                <!-- Blade picker: shows only the chosen language below -->
+                <div class="ds-blade-picker text-center mb-5" role="tablist" aria-label="Choose your blade">
+                    <p class="italic mb-2">Choose your blade, Unkindled.</p>
+                    <button type="button" class="ds-button ds-blade" data-blade="cs" role="tab">⚔️ C#</button>
+                    <button type="button" class="ds-button ds-blade" data-blade="ts" role="tab">🟦 TypeScript</button>
+                </div>
+
+                <div class="ds-scroll">
+
+                    <h2>📘 Highlights</h2>
+                    <h4>🏗️ Project structure</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">📂 The map · ⚔️ C#</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    └── 📂 C1Boss/
+        ├── 📄 C1Boss.Docker.csproj
+        ├── 🐳 Dockerfile
+        ├── 📄 .dockerignore
+        ├── ⚔️ Battles.cs        &lt;---=  Your fight
+        ├── 📄 HelpMe.cs
+        ├── 🪐 Planet.cs
+        └── 📄 Program.cs</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">📂 The map · 🟦 TypeScript</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    └── 📂 C1Boss.ts/
+        ├── 📄 package.json
+        ├── 📄 tsconfig.json
+        ├── 🐳 Dockerfile
+        ├── 📄 .dockerignore
+        ├── ⚔️ Battles.ts        &lt;---=  Your fight
+        ├── 📄 HelpMe.ts
+        ├── 🪐 Planet.ts
+        └── 📄 Program.ts</code></pre></div>
+                    </div>
+
+                    <h4>⚡ You shall</h4>
+                    <ul>
+                        <li>Forge the boss console from the artifacts of the Ancients</li>
+                        <li>Write <b>one</b> function — the decisive strike</li>
+                        <li>Read the omens of the boss — and understand what they want from you</li>
+                        <li>Fight on your machine, then inside a vessel on the shared path</li>
+                        <li>⏱️ Estimated suffering: <b>10 minutes</b>. Or a lifetime. He-he ;/</li>
+                    </ul>
+
+                    <div class="ds-omen">
+                        <b>❗ A Warning to the Unkindled</b><br>
+                        Completion of <a class="ds-turn" href="c1-0.html">Challenge I [0]</a> and <a class="ds-turn" href="c1-3.html">I [3]</a> covers the basics: console, driver, vessel, shared path.<br>
+                        The keeper from <a class="ds-turn" href="c1-2.html">Challenge I [2]</a> must be <b>running</b>.<br>
+                        The boss does not read the old ledger. It reads a ledger called <code>Planetarium</code>. Where does it come from? The omen will tell you.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-first-ember">🎇 The First Ember</h2>
+                    <h4>I. Conjure the boss artifact</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>cd 1warm-up
+dotnet new console -n C1Boss.Docker -o C1Boss
+cd C1Boss
+dotnet add package Microsoft.Data.SqlClient</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>cd 1warm-up
+mkdir C1Boss.ts
+cd C1Boss.ts
+npm init -y
+npm install mssql
+npm install --save-dev typescript @types/node @types/mssql</code></pre></div>
+                    </div>
+                    <p class="ts-only">🟦 <code>package.json</code> needs <code>"type": "module"</code> and the <code>build</code> / <code>start</code> scripts. Copy <code>tsconfig.json</code> from Challenge I [3].</p>
+
+                    <h4>II. Gather the artifacts of the Ancients</h4>
+                    <p>1. The model: copy <span class="cs-only"><code>Planet.cs</code></span><span class="ts-only"><code>Planet.ts</code></span> from Challenge I [3].</p>
+                    <p>2. The helper — it speaks with the keeper, prints, judges and casts the omens. Do not change it. Read it.</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · HelpMe.cs</div><pre><code>using Microsoft.Data.SqlClient;
+
+public static class HelpMe
+{
+    // Where does the keeper live? (same idea as Challenge I [3])
+    // On your machine: localhost, port 1437. Inside Docker: planetarium-mssql-server, port 1433.
+    static readonly string host = Environment.GetEnvironmentVariable("DB_SERVER") ?? "localhost";
+    static readonly string port = Environment.GetEnvironmentVariable("DB_PORT") ?? "1437";
+
+    // The boss reads the NEW ledger, forged on the cursed path (☠️)
+    static readonly string connectionString =
+        $"Server={host},{port};Database=Planetarium;User Id=sa;Password=P@ssw0rd;TrustServerCertificate=True;";
+
+    // The ancient astronomers measured it long ago (in AU)
+    public const double TrueDiameterAU = 78.96;
+
+    const int width = 90;
+
+    // Returns null when the ledger cannot be read. The omen is already printed then.
+    public static List&lt;Planet&gt;? GetPlanets()
+    {
+        List&lt;Planet&gt; planets = [];
+        try
+        {
+            using var connection = new SqlConnection(connectionString);
+            connection.Open();
+
+            var query = "SELECT PlanetID, Name, MassEarths, RadiusKm, DistanceAU, HasRings, Atmosphere FROM Planets ORDER BY PlanetID;";
+            using var cmd = new SqlCommand(query, connection);
+            using var reader = cmd.ExecuteReader();
+
+            while (reader.Read())
+            {
+                planets.Add(new Planet
+                {
+                    PlanetID = reader.GetInt32(0),
+                    Name = reader.GetString(1),
+                    MassEarths = reader.GetDouble(2),
+                    RadiusKm = reader.GetDouble(3),
+                    DistanceAU = reader.GetDouble(4),
+                    HasRings = reader.GetBoolean(5),
+                    Atmosphere = reader.IsDBNull(6) ? null : reader.GetString(6)
+                });
+            }
+        }
+        catch (SqlException ex) when (ex.Number == 4060)
+        {
+            // 4060 = "Cannot open database"
+            Omen("The new ledger, 'Planetarium', does not exist.",
+                 "The skies cannot be read. Walk the ☠️ cursed path first: Minimal API &amp; DB Seed.");
+            return null;
+        }
+        catch (SqlException ex)
+        {
+            Omen($"The keeper does not answer at {host},{port}.",
+                 ex.Message,
+                 "Is Challenge I [2] still running? Inside Docker: --network unkindled-shared-network?");
+            return null;
+        }
+        return planets;
+    }
+
+    public static bool LedgerIsComplete(List&lt;Planet&gt; planets) =&gt;
+        planets.Any(p =&gt; p.Name == "Pluto");
+
+    public static void Print(List&lt;Planet&gt; planets)
+    {
+        Console.WriteLine(new string('-', width));
+        Console.WriteLine(Center("📡  PLANETARY SCAN RESULTS  📡"));
+        Console.WriteLine(new string('-', width));
+        Console.WriteLine(
+            $"{ "ID",-4}  " +
+            $"{ "Name",-10}  " +
+            $"{ "Mass(E)",-8}  " +
+            $"{ "Radius(km)",-12}  " +
+            $"{ "Dist(AU)",-8}  " +
+            $"{ "Rings",-6}  " +
+            $"{ "Atmosphere",-30}"
+        );
+        Console.WriteLine(new string('-', width));
+        foreach (var p in planets)
+        {
+            Console.WriteLine(
+                $"{p.PlanetID,-4}  " +
+                $"{p.Name,-10}  " +
+                $"{p.MassEarths,-8:0.#####}  " +
+                $"{p.RadiusKm,-12:0.##}  " +
+                $"{p.DistanceAU,-8:0.##}  " +
+                $"{(p.HasRings == true ? "Yes" : "No"),-6}  " +
+                $"{p.Atmosphere,-30}"
+            );
+        }
+        Console.WriteLine(new string('-', width));
+        Console.WriteLine(Center($"Scan complete. {planets.Count} celestial bodies."));
+        Console.WriteLine(new string('-', width));
+    }
+
+    // The words of the boss after the decisive battle
+    public static void Judge(double diameter, List&lt;Planet&gt; planets)
+    {
+        Console.WriteLine();
+        Console.WriteLine(Center($"Your blade strikes: {diameter:0.##} AU"));
+
+        if (diameter == 0)
+        {
+            Console.WriteLine(Center("✖ Your blade never left its sheath. He-he ;/"));
+            Console.WriteLine(Center("Write SolarSystemDiameter in Battles."));
+            return;
+        }
+        if (!LedgerIsComplete(planets))
+        {
+            MissingPlanetOmen();
+            return;
+        }
+        if (Math.Abs(diameter - TrueDiameterAU) &gt; 0.001)
+        {
+            Console.WriteLine(Center("✖ The Omen laughs. The skies are wider than your blade."));
+            return;
+        }
+        Victory();
+    }
+
+    public static void MissingPlanetOmen() =&gt;
+        Omen("A celestial body described in ancient scrolls is missing.",
+             "The Solar Ledger is incomplete… the cosmos trembles.",
+             "Seek the ☠️ cursed path: Minimal API &amp; DB Seed.");
+
+    static void Omen(params string[] lines)
+    {
+        Console.ForegroundColor = ConsoleColor.DarkRed;
+        Console.WriteLine();
+        Console.WriteLine(Center("⚠️  OMEN OF THE LOST WORLD  ⚠️"));
+        foreach (var line in lines) Console.WriteLine(Center(line));
+        Console.ResetColor();
+    }
+
+    static void Victory()
+    {
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        Console.WriteLine();
+        Console.WriteLine(new string('*', width));
+        Console.WriteLine(Center("💀  THE OMEN OF THE LOST WORLD IS BROKEN  💀"));
+        Console.WriteLine(Center("Nine bodies. One ledger. The skies stop trembling."));
+        Console.WriteLine(Center("VICTORY ACHIEVED, UNKINDLED. 🔥"));
+        Console.WriteLine(new string('*', width));
+        Console.ResetColor();
+    }
+
+    public static void PrintHeader()
+    {
+        Console.WriteLine(new string('=', width));
+        Console.WriteLine(Center("⚔️  UNKINDLED COMMAND HUB · BOSS FIGHT  ⚔️"));
+        Console.WriteLine(Center("THE SKIES ARE TREMBLING, UNKINDLED..."));
+        Console.WriteLine(new string('=', width));
+    }
+
+    public static void PrintChoice(int round)
+    {
+        Console.WriteLine();
+        Console.WriteLine(Center($"--- ROUND {round} ---"));
+        Console.WriteLine(Center("Choose your battle, Unkindled"));
+        Console.WriteLine();
+        Console.WriteLine(Center("[0]  Scan the skies (print the ledger)"));
+        Console.WriteLine(Center("[1]  ⚔️ The decisive battle: Solar System diameter"));
+        Console.WriteLine(Center("[2]  Count the gases of all atmospheres"));
+        Console.WriteLine(Center("[3]  Weigh the average planet"));
+        Console.WriteLine(Center("[4]  Count the ringed planets"));
+        Console.WriteLine(Center("[exit]  Retreat to the bonfire"));
+        Console.WriteLine();
+        Console.Write(Center("Your choice: "));
+    }
+
+    public static void PrintFooter()
+    {
+        Console.WriteLine(new string('=', width));
+        Console.WriteLine(Center("🔥 FAREWELL, UNKINDLED 🔥"));
+        Console.WriteLine(new string('=', width));
+    }
+
+    public static string Center(string text)
+    {
+        if (text.Length &gt;= width) return text;
+        int left = (width - text.Length) / 2;
+        return new string(' ', left) + text;
+    }
+}
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · HelpMe.ts</div><pre><code>import sql from "mssql";
+import type { Planet } from "./Planet.ts";
+
+// Where does the keeper live? (same idea as Challenge I [3])
+// On your machine: localhost, port 1437. Inside Docker: planetarium-mssql-server, port 1433.
+const host = process.env.DB_SERVER ?? "localhost";
+const port = Number(process.env.DB_PORT ?? "1437");
+
+// The boss reads the NEW ledger, forged on the cursed path (☠️)
+const config: sql.config = {
+    server: host,
+    port: port,
+    database: "Planetarium",
+    user: "sa",
+    password: "P@ssw0rd",
+    options: { trustServerCertificate: true },
+};
+
+const width = 90;
+const RED = "\x1b[31m", YELLOW = "\x1b[33m", RESET = "\x1b[0m";
+
+// Like C# "0.###": round to max N decimals, drop trailing zeros
+const num = (v: number | null | undefined, d: number) =&gt; String(Number((v ?? 0).toFixed(d)));
+
+export class HelpMe {
+    // The ancient astronomers measured it long ago (in AU)
+    static readonly TrueDiameterAU = 78.96;
+
+    // Returns null when the ledger cannot be read. The omen is already printed then.
+    static async getPlanets(): Promise&lt;Planet[] | null&gt; {
+        let pool: sql.ConnectionPool | undefined;
+        try {
+            pool = await new sql.ConnectionPool(config).connect();
+            const result = await pool.request().query&lt;Planet&gt;(
+                "SELECT PlanetID, Name, MassEarths, RadiusKm, DistanceAU, HasRings, Atmosphere FROM Planets ORDER BY PlanetID;");
+            return result.recordset;
+        } catch (err) {
+            const e = err as { message: string };
+            // The driver says only "Login failed" when the database is missing.
+            // So ask the keeper itself (database "master") if the new ledger exists.
+            if (await HelpMe.keeperAwakeButLedgerMissing()) {
+                HelpMe.omen("The new ledger, 'Planetarium', does not exist.",
+                    "The skies cannot be read. Walk the ☠️ cursed path first: Minimal API &amp; DB Seed.");
+            } else {
+                HelpMe.omen(`The keeper does not answer at ${host},${port}.`,
+                    e.message,
+                    "Is Challenge I [2] still running? Inside Docker: --network unkindled-shared-network?");
+            }
+            return null;
+        } finally {
+            await pool?.close();
+        }
+    }
+
+    static async keeperAwakeButLedgerMissing(): Promise&lt;boolean&gt; {
+        try {
+            const master = await new sql.ConnectionPool({ ...config, database: "master" }).connect();
+            const result = await master.request().query("SELECT DB_ID('Planetarium') AS id");
+            await master.close();
+            return result.recordset[0].id === null;
+        } catch {
+            return false;   // the keeper itself does not answer
+        }
+    }
+
+    static ledgerIsComplete(planets: Planet[]): boolean {
+        return planets.some(p =&gt; p.Name === "Pluto");
+    }
+
+    static print(planets: Planet[]): void {
+        console.log("-".repeat(width));
+        console.log(HelpMe.center("📡  PLANETARY SCAN RESULTS  📡"));
+        console.log("-".repeat(width));
+        console.log(
+            `${"ID".padEnd(4)}  ` +
+            `${"Name".padEnd(10)}  ` +
+            `${"Mass(E)".padEnd(8)}  ` +
+            `${"Radius(km)".padEnd(12)}  ` +
+            `${"Dist(AU)".padEnd(8)}  ` +
+            `${"Rings".padEnd(6)}  ` +
+            `${"Atmosphere".padEnd(30)}`
+        );
+        console.log("-".repeat(width));
+        for (const p of planets) {
+            console.log(
+                `${String(p.PlanetID).padEnd(4)}  ` +
+                `${(p.Name ?? "").padEnd(10)}  ` +
+                `${num(p.MassEarths, 5).padEnd(8)}  ` +
+                `${num(p.RadiusKm, 2).padEnd(12)}  ` +
+                `${num(p.DistanceAU, 2).padEnd(8)}  ` +
+                `${(p.HasRings ? "Yes" : "No").padEnd(6)}  ` +
+                `${(p.Atmosphere ?? "").padEnd(30)}`
+            );
+        }
+        console.log("-".repeat(width));
+        console.log(HelpMe.center(`Scan complete. ${planets.length} celestial bodies.`));
+        console.log("-".repeat(width));
+    }
+
+    // The words of the boss after the decisive battle
+    static judge(diameter: number, planets: Planet[]): void {
+        console.log();
+        console.log(HelpMe.center(`Your blade strikes: ${num(diameter, 2)} AU`));
+
+        if (diameter === 0) {
+            console.log(HelpMe.center("✖ Your blade never left its sheath. He-he ;/"));
+            console.log(HelpMe.center("Write solarSystemDiameter in Battles."));
+            return;
+        }
+        if (!HelpMe.ledgerIsComplete(planets)) {
+            HelpMe.missingPlanetOmen();
+            return;
+        }
+        if (Math.abs(diameter - HelpMe.TrueDiameterAU) &gt; 0.001) {
+            console.log(HelpMe.center("✖ The Omen laughs. The skies are wider than your blade."));
+            return;
+        }
+        HelpMe.victory();
+    }
+
+    static missingPlanetOmen(): void {
+        HelpMe.omen("A celestial body described in ancient scrolls is missing.",
+            "The Solar Ledger is incomplete… the cosmos trembles.",
+            "Seek the ☠️ cursed path: Minimal API &amp; DB Seed.");
+    }
+
+    static omen(...lines: string[]): void {
+        console.log(RED);
+        console.log(HelpMe.center("⚠️  OMEN OF THE LOST WORLD  ⚠️"));
+        for (const line of lines) console.log(HelpMe.center(line));
+        process.stdout.write(RESET);
+    }
+
+    static victory(): void {
+        console.log(YELLOW);
+        console.log("*".repeat(width));
+        console.log(HelpMe.center("💀  THE OMEN OF THE LOST WORLD IS BROKEN  💀"));
+        console.log(HelpMe.center("Nine bodies. One ledger. The skies stop trembling."));
+        console.log(HelpMe.center("VICTORY ACHIEVED, UNKINDLED. 🔥"));
+        console.log("*".repeat(width));
+        process.stdout.write(RESET);
+    }
+
+    static printHeader(): void {
+        console.log("=".repeat(width));
+        console.log(HelpMe.center("⚔️  UNKINDLED COMMAND HUB · BOSS FIGHT  ⚔️"));
+        console.log(HelpMe.center("THE SKIES ARE TREMBLING, UNKINDLED..."));
+        console.log("=".repeat(width));
+    }
+
+    static printChoice(round: number): void {
+        console.log();
+        console.log(HelpMe.center(`--- ROUND ${round} ---`));
+        console.log(HelpMe.center("Choose your battle, Unkindled"));
+        console.log();
+        console.log(HelpMe.center("[0]  Scan the skies (print the ledger)"));
+        console.log(HelpMe.center("[1]  ⚔️ The decisive battle: Solar System diameter"));
+        console.log(HelpMe.center("[2]  Count the gases of all atmospheres"));
+        console.log(HelpMe.center("[3]  Weigh the average planet"));
+        console.log(HelpMe.center("[4]  Count the ringed planets"));
+        console.log(HelpMe.center("[exit]  Retreat to the bonfire"));
+        console.log();
+        process.stdout.write(HelpMe.center("Your choice: "));
+    }
+
+    static printFooter(): void {
+        console.log("=".repeat(width));
+        console.log(HelpMe.center("🔥 FAREWELL, UNKINDLED 🔥"));
+        console.log("=".repeat(width));
+    }
+
+    static center(text: string): string {
+        if (text.length &gt;= width) return text;
+        return " ".repeat(Math.floor((width - text.length) / 2)) + text;
+    }
+}
+</code></pre></div>
+                    </div>
+                    <p>3. The command hub — the battle menu.</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Program.cs</div><pre><code>HelpMe.PrintHeader();
+
+string choice = "";
+int round = 1;
+
+while (choice != "exit")
+{
+    HelpMe.PrintChoice(round);
+
+    string? line = Console.ReadLine();
+    if (line == null) break;              // no more input: leave quietly
+    choice = line.Trim().ToLower();
+
+    if (choice == "exit")
+    {
+        Console.WriteLine();
+        Console.WriteLine(HelpMe.Center("🔥 You rest at the bonfire. Farewell. 🔥"));
+        break;
+    }
+
+    // Read the ledger every round: it may change while you fight
+    var planets = HelpMe.GetPlanets();
+    if (planets == null) break;           // the omen was already spoken
+
+    switch (choice)
+    {
+        case "0":
+            HelpMe.Print(planets);
+            break;
+        case "1":
+            HelpMe.Judge(Battles.SolarSystemDiameter(planets), planets);
+            break;
+        case "2":
+            Console.WriteLine(HelpMe.Center($"Atmosphere components: {Battles.TotalAtmosphereComponents(planets)}"));
+            break;
+        case "3":
+            Console.WriteLine(HelpMe.Center($"Average planet mass (Earths): {Battles.AverageMass(planets):0.###}"));
+            break;
+        case "4":
+            Console.WriteLine(HelpMe.Center($"Ringed planets: {Battles.CountRings(planets)}"));
+            break;
+        default:
+            Console.WriteLine();
+            Console.WriteLine(HelpMe.Center("✖ The abyss rejects your input... He-he ;/"));
+            break;
+    }
+
+    // Every battle fought with an incomplete ledger is a lie
+    if (choice is "0" or "2" or "3" or "4" &amp;&amp; !HelpMe.LedgerIsComplete(planets))
+        HelpMe.MissingPlanetOmen();
+
+    round++;
+}
+
+HelpMe.PrintFooter();
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Program.ts</div><pre><code>import { createInterface } from "node:readline";
+import { Battles } from "./Battles.ts";
+import { HelpMe } from "./HelpMe.ts";
+
+HelpMe.printHeader();
+
+// Read the answers line by line (works for typing AND for piped input)
+const lines = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
+let round = 1;
+
+while (true) {
+    HelpMe.printChoice(round);
+
+    const next = await lines.next();
+    if (next.done) break;                 // no more input: leave quietly
+    const choice = next.value.trim().toLowerCase();
+
+    if (choice === "exit") {
+        console.log();
+        console.log(HelpMe.center("🔥 You rest at the bonfire. Farewell. 🔥"));
+        break;
+    }
+
+    // Read the ledger every round: it may change while you fight
+    const planets = await HelpMe.getPlanets();
+    if (planets === null) break;          // the omen was already spoken
+
+    switch (choice) {
+        case "0":
+            HelpMe.print(planets);
+            break;
+        case "1":
+            HelpMe.judge(Battles.solarSystemDiameter(planets), planets);
+            break;
+        case "2":
+            console.log(HelpMe.center(`Atmosphere components: ${Battles.totalAtmosphereComponents(planets)}`));
+            break;
+        case "3":
+            console.log(HelpMe.center(`Average planet mass (Earths): ${Number(Battles.averageMass(planets).toFixed(3))}`));
+            break;
+        case "4":
+            console.log(HelpMe.center(`Ringed planets: ${Battles.countRings(planets)}`));
+            break;
+        default:
+            console.log();
+            console.log(HelpMe.center("✖ The abyss rejects your input... He-he ;/"));
+            break;
+    }
+
+    // Every battle fought with an incomplete ledger is a lie
+    if (["0", "2", "3", "4"].includes(choice) &amp;&amp; !HelpMe.ledgerIsComplete(planets)) {
+        HelpMe.missingPlanetOmen();
+    }
+
+    round++;
+}
+
+HelpMe.printFooter();
+process.exit(0);
+</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>What’s happening here?
+                            <ul>
+                                <li>Each round, the boss reads the ledger again. Change the ledger in the middle of the fight — and the boss will notice.</li>
+                                <li><code>[1]</code> is the decisive battle. The boss <b>judges</b> your answer.</li>
+                                <li><code>[0]</code>, <code>[2]</code>–<code>[4]</code> are already won. But a battle fought with an incomplete ledger is a lie — the omen will say so.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-fight">⚔️ The Fight</h2>
+                    <h4>I. Your blade — <span class="cs-only"><code>Battles.cs</code></span><span class="ts-only"><code>Battles.ts</code></span></h4>
+                    <p>Create the file. The three lower battles are won. Read them — they are your hints. The first one is yours.</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Battles.cs</div><pre><code>// ⚔️ THE BATTLES OF THE OMEN
+// Your fight starts in SolarSystemDiameter.
+// The other battles are already won. Read them — they are your hints.
+public static class Battles
+{
+    // ⚔️ YOUR FIGHT
+    // The diameter of the Solar System (in AU) is twice the distance
+    // of the farthest celestial body from the Sun.
+    public static double SolarSystemDiameter(List&lt;Planet&gt; planets)
+    {
+        // Your fight starts below
+        return 0;
+    }
+
+    // How many gases, in all atmospheres together?
+    public static int TotalAtmosphereComponents(List&lt;Planet&gt; planets) =&gt;
+        planets.Sum(p =&gt; string.IsNullOrWhiteSpace(p.Atmosphere) ? 0 : p.Atmosphere.Split(',').Length);
+
+    // The average mass, in Earths
+    public static double AverageMass(List&lt;Planet&gt; planets) =&gt;
+        planets.Average(p =&gt; p.MassEarths ?? 0);
+
+    // How many wear rings?
+    public static int CountRings(List&lt;Planet&gt; planets) =&gt;
+        planets.Count(p =&gt; p.HasRings == true);
+}
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Battles.ts</div><pre><code>import type { Planet } from "./Planet.ts";
+
+// ⚔️ THE BATTLES OF THE OMEN
+// Your fight starts in solarSystemDiameter.
+// The other battles are already won. Read them — they are your hints.
+export class Battles {
+    // ⚔️ YOUR FIGHT
+    // The diameter of the Solar System (in AU) is twice the distance
+    // of the farthest celestial body from the Sun.
+    static solarSystemDiameter(planets: Planet[]): number {
+        // Your fight starts below
+        return 0;
+    }
+
+    // How many gases, in all atmospheres together?
+    static totalAtmosphereComponents(planets: Planet[]): number {
+        return planets.reduce((sum, p) =&gt; sum + (p.Atmosphere?.trim() ? p.Atmosphere.split(",").length : 0), 0);
+    }
+
+    // The average mass, in Earths
+    static averageMass(planets: Planet[]): number {
+        return planets.reduce((sum, p) =&gt; sum + (p.MassEarths ?? 0), 0) / planets.length;
+    }
+
+    // How many wear rings?
+    static countRings(planets: Planet[]): number {
+        return planets.filter(p =&gt; p.HasRings === true).length;
+    }
+}
+</code></pre></div>
+                    </div>
+                    <div class="ds-omen">
+                        <b>📜 The riddle</b><br>
+                        The diameter of the Solar System (in AU) is <b>twice</b> the distance of the <b>farthest</b> celestial body from the Sun.<br>
+                        <span class="cs-only">⚔️ <code>planets.Max(...)</code> finds the biggest value. Look at <code>AverageMass</code> for the shape.</span>
+                        <span class="ts-only">🟦 <code>Math.max(...planets.map(...))</code> finds the biggest value. Look at <code>averageMass</code> for the shape.</span>
+                    </div>
+
+                    <h4>II. Bind the project</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Project</div><pre><code>&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+    &lt;TargetFramework&gt;net9.0&lt;/TargetFramework&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · package.json</div><pre><code>{
+  "name": "c1boss-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/Program.js"
+  },
+  "dependencies": {
+    "mssql": "^12.8.4"
+  },
+  "devDependencies": {
+    "@types/mssql": "^12.3.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
+</code></pre></div>
+                    </div>
+
+                    <h4>III. Face the omen on your machine</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>dotnet run</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>npm run build
+npm start</code></pre></div>
+                    </div>
+                    <p>Choose <code>1</code>. Listen to the boss.</p>
+                    <h4>IV. The words of the boss</h4>
+                    <table class="table table-dark table-bordered" style="--bs-table-bg: transparent;">
+                        <thead><tr><th>The boss says…</th><th>It means…</th></tr></thead>
+                        <tbody>
+                            <tr><td>✖ Your blade never left its sheath</td><td>Your function still returns <code>0</code>. Write it.</td></tr>
+                            <tr><td>✖ The Omen laughs</td><td>The ledger is whole, but your answer is wrong. Check your formula.</td></tr>
+                            <tr><td>⚠️ A celestial body … is missing</td><td>Your blade may be right — but the ledger is not. Something is missing from the skies.</td></tr>
+                            <tr><td>⚠️ The new ledger, 'Planetarium', does not exist</td><td>The boss has nothing to read. Something must forge that ledger first.</td></tr>
+                            <tr><td>⚠️ The keeper does not answer</td><td>The keeper from Challenge I [2] sleeps, or the port is wrong.</td></tr>
+                            <tr><td>💀 VICTORY</td><td>You have won. Rest at the bonfire.</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="ds-code "><div class="ds-code-label">👁️ An omen you may meet</div><pre><code>                              Your blade strikes: 60.1 AU
+
+                             ⚠️  OMEN OF THE LOST WORLD  ⚠️
+                 A celestial body described in ancient scrolls is missing.
+                   The Solar Ledger is incomplete… the cosmos trembles.
+                      Seek the ☠️ cursed path: Minimal API &amp; DB Seed.</code></pre></div>
+
+                    <details class="ds-stuck">
+                        <summary>🕯️ Stuck? Open only if the omen defeats you.</summary>
+                        <p>The old ledger (Challenge I [2]) holds <b>eight</b> bodies. The ancient scrolls speak of <b>nine</b>. With eight bodies, the skies are only <code>60.1 AU</code> wide — and the boss will never accept it.</p>
+                        <p>The boss reads the ledger <code>Planetarium</code>. It is forged — and the lost body brought back — on the cursed path:</p>
+                        <p><a class="ds-turn" href="c1-skull.html">→ Turn to ☠️ The Cursed Path — Minimal API &amp; DB Seed</a>. Walk it to the end, through <b>🪐 Seed Pluto</b>. Then return and strike again.</p>
+                    </details>
+
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision of victory</div><pre><code>                              Your blade strikes: 78.96 AU
+
+******************************************************************************************
+                      💀  THE OMEN OF THE LOST WORLD IS BROKEN  💀
+                   Nine bodies. One ledger. The skies stop trembling.
+                            VICTORY ACHIEVED, UNKINDLED. 🔥
+******************************************************************************************</code></pre></div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="dockerfile">🐳 The Vessel</h2>
+                    <p>Fight the boss once more — from inside a vessel, on the shared path.</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · .dockerignore</div><pre><code>bin
+obj</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · .dockerignore</div><pre><code>node_modules
+dist</code></pre></div>
+                    </div>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build-env
+WORKDIR /C1Boss
+
+# Copy the project file first, so restore is cached as its own layer
+COPY C1Boss.Docker.csproj ./
+RUN dotnet restore
+# Copy everything else
+COPY . ./
+# Build and publish a release into the out folder
+RUN dotnet publish -c Release -o out --no-restore
+
+# Build runtime image (no SDK)
+FROM mcr.microsoft.com/dotnet/runtime:9.0 AS runtime
+WORKDIR /C1Boss
+COPY --from=build-env /C1Boss/out .
+ENTRYPOINT ["dotnet", "C1Boss.Docker.dll"]
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Dockerfile</div><pre><code>FROM node:26-slim AS build-env
+WORKDIR /C1Boss
+
+# Copy the package files first, so npm ci is cached as its own layer
+COPY package.json package-lock.json ./
+RUN npm ci
+# Copy everything else
+COPY . ./
+# Compile TypeScript into the dist folder
+RUN npm run build
+
+# Build runtime image (no compiler)
+FROM node:26-slim AS runtime
+WORKDIR /C1Boss
+COPY package.json package-lock.json ./
+# Only the packages needed to RUN (mssql)
+RUN npm ci --omit=dev
+COPY --from=build-env /C1Boss/dist ./dist
+ENTRYPOINT ["node", "dist/Program.js"]
+</code></pre></div>
+                    </div>
+                    <h4>I. Forge the image</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker build -t c1boss-image .</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker build -t c1boss-ts-image .</code></pre></div>
+                    </div>
+                    <h4>II. Summon the boss</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker run -it --rm \
+  --network unkindled-shared-network \
+  -e DB_SERVER=planetarium-mssql-server \
+  -e DB_PORT=1433 \
+  c1boss-image</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker run -it --rm \
+  --network unkindled-shared-network \
+  -e DB_SERVER=planetarium-mssql-server \
+  -e DB_PORT=1433 \
+  c1boss-ts-image</code></pre></div>
+                    </div>
+                    <div class="ds-omen">
+                        <b>💡 Tip</b><br>
+                        <code>-it</code> is a must here. <code>-i</code> keeps the input open, so the boss can hear your choices. <code>-t</code> gives you a real terminal.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="cleansing">🧹 Cleansing the Ash</h2>
+                    <h4>I. Remove the boss image</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker rmi c1boss-image</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker rmi c1boss-ts-image</code></pre></div>
+                    </div>
+                    <h4>II. The end of the chapter — burn it all</h4>
+                    <p>Only when you leave Chapter I for good. In <code>1warm-up/mssql</code>:</p>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker compose down -v
+docker network rm unkindled-shared-network
+docker volume rm standalone_mssql_server_data</code></pre></div>
+                    <p class="italic">The last line only if you walked Challenge I [1] and its volume still lies there.</p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="choices">🌷 Choices Of Destiny</h2>
+                    <p>Congrats! The Omen of the Lost World is broken.<br>
+                    Your soul, once that of a mere Pawn, now burns with the light of a true <b>Knight</b>. Chapter I is complete.</p>
+                    <h4>🏠 You rest at the bonfire. The flame flickers, but it does not fade — not yet!</h4>
+                    <p><b>📜 Scroll II - Round Square</b><br>
+                    If you seek the next trial:<br>
+                    <span class="opacity-50">→ Turn to Challenge II — not yet forged</span></p>
+                    <p><b>🔥 The Bonfire</b><br>
+                    <a class="ds-turn" href="../../index.html">→ Return to Bonfire</a></p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-5 pt-5 text-center">
+                    <div class="ds-divider"></div>
+                    <p class="page-number">Page [14]</p>
+                    <a href="../../index.html" class="ds-button mt-3">Return to Bonfire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="../../js/audio.js"></script>
+    <script src="../../js/code-copy.js?v=2"></script>
+    <script src="../../js/chapter-steps.js?v=5"></script>
+</body>
+</html>
