@@ -1,14 +1,15 @@
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build-env
 WORKDIR /C1Boss
 
-# Copy everything
-COPY . ./
-# Restore as distinct layers
+# Copy the project file first, so restore is cached as its own layer
+COPY C1Boss.Docker.csproj ./
 RUN dotnet restore
-# Build and publish a release. This command will compiles the app into the out folder.
-RUN dotnet publish -c Release -o out
+# Copy everything else
+COPY . ./
+# Build and publish a release into the out folder
+RUN dotnet publish -c Release -o out --no-restore
 
-# Build runtime image
+# Build runtime image (no SDK)
 FROM mcr.microsoft.com/dotnet/runtime:9.0 AS runtime
 WORKDIR /C1Boss
 COPY --from=build-env /C1Boss/out .
