@@ -20,7 +20,10 @@ public static class HelpMe
         bool shouldSeed = state == null || state.JsonHash != hash;
 
         if (!shouldSeed)
+        {
+            Console.WriteLine("🪐 The ledger is unchanged. No seeding needed.");
             return;
+        }
 
         // Parse JSON
         var planets = JsonSerializer.Deserialize<List<Planet>>(json)!;
@@ -33,12 +36,17 @@ public static class HelpMe
 
         // Update seed state
         if (state == null)
+        {
             db.SeedState.Add(new SeedState(hash, DateTime.Now));
+        }
         else
+        {
             state.JsonHash = hash;
             state.DateCreated = DateTime.Now;
+        }
 
         await db.SaveChangesAsync();
+        Console.WriteLine($"🪐 The ledger was rewritten: {planets.Count} celestial bodies seeded.");
     }
 }
 

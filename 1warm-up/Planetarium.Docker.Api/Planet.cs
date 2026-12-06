@@ -2,7 +2,7 @@ public class Planet
 {
     public int Id { get; set; }
     public int PlanetID { get; set; }
-    public string Name { get; set; }
+    public string Name { get; set; } = "";
     public double MassEarths { get; set; }
     public double RadiusKm { get; set; }
     public double DistanceAU { get; set; }

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unkindled | Challenge I [☠️]</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Cinzel for headings, EB Garamond for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/common.css?v=4">
+    <!-- Blade (language) picker: runs early so the page does not flash both languages -->
+    <script src="../../js/blade.js?v=2"></script>
+
+    <link rel="stylesheet" href="../../css/challenge.css?v=2">
+</head>
+<body>
+    <a id="top"></a>
+    <audio id="bg-music" loop>
+        <source src="../../sounds/music-file.mp3" type="audio/mpeg">
+    </audio>
+    <div class="d-flex">
+        <div id="content">
+            <nav class="ds-horizontal-nav mb-5">
+                <div class="ds-nav-container">
+                    <a href="../../index.html" class="ds-nav-link ds-nav-home" title="Return to Bonfire">🔥 Return to Bonfire</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-api" class="ds-nav-link">The API</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-vessel" class="ds-nav-link">The Vessel</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#seed-pluto" class="ds-nav-link">🪐 Seed Pluto</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#cleansing" class="ds-nav-link">Cleansing the Ash</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#choices" class="ds-nav-link">Choices Of Destiny</a>
+                </div>
+            </nav>
+
+            <div class="container py-5">
+                <!-- Header Section -->
+                <div class="text-center mb-5 fade-in-up">
+                    <h1 class="intro-title ds-gold-glow mb-0">☠️ Challenge I [☠️]</h1>
+                    <h2 class="h4 italic color-gold" style="font-family: 'Cinzel'; letter-spacing: 4px;">The Cursed Path — Minimal API &amp; DB Seed</h2>
+                    <div class="ds-divider"></div>
+                    <p class="italic">The old ledger holds eight. The ancient scrolls speak of nine.<br>Forge a new ledger — a <b>Planetarium</b> — that writes itself from the scrolls, and rewrites itself when the scrolls change.<br>Optional… or is it? Two blades. Choose yours below.</p>
+                </div>
+
+                <!-- Chapter steps: filled by js/chapter-steps.js -->
+                <nav class="ds-steps" data-chapter="I" data-current="skull" aria-label="Chapter I steps"></nav>
+
+                <!-- Blade picker: shows only the chosen language below -->
+                <div class="ds-blade-picker text-center mb-5" role="tablist" aria-label="Choose your blade">
+                    <p class="italic mb-2">Choose your blade, Unkindled.</p>
+                    <button type="button" class="ds-button ds-blade" data-blade="cs" role="tab">⚔️ C#</button>
+                    <button type="button" class="ds-button ds-blade" data-blade="ts" role="tab">🟦 TypeScript</button>
+                </div>
+
+                <div class="ds-scroll">
+
+                    <h2>📘 Highlights</h2>
+                    <h4>🏗️ Project structure</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">📂 The map · ⚔️ C#</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    ├── 📂 mssql/                       (Challenge I [2])
+    └── 📂 Planetarium.Docker.Api/
+        ├── 📂 Migrations/
+        ├── 📄 appsettings.json
+        ├── 📄 HelpMe.cs
+        ├── 🪐 Planet.cs
+        ├── 📄 Planetarium.Docker.Api.csproj
+        ├── 📄 PlanetariumDbContext.cs
+        ├── 📜 planets.json
+        ├── 📄 Program.cs
+        └── 📄 SeedState.cs</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">📂 The map · 🟦 TypeScript</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    ├── 📂 mssql/                       (Challenge I [2])
+    └── 📂 Planetarium.Api.ts/
+        ├── 📄 package.json
+        ├── 📄 tsconfig.json
+        ├── 🐳 Dockerfile
+        ├── 📄 HelpMe.ts
+        ├── 🪐 Planet.ts
+        ├── 📜 planets.json
+        └── 📄 Program.ts</code></pre></div>
+                    </div>
+
+                    <h4>⚡ You shall learn to</h4>
+                    <ul>
+                        <li>Forge a Minimal API with one endpoint: <code>GET /planets</code></li>
+                        <li>Create a database and its tables from code, on startup</li>
+                        <li>Seed data from a JSON scroll — and seed it <b>again</b> only when the scroll changes (a hash)</li>
+                        <li class="cs-only">⚔️ Use EF Core migrations and .NET’s built-in container support — no Dockerfile</li>
+                        <li class="ts-only">🟦 Use Express, <code>mssql</code> and a transaction — and forge the vessel with a Dockerfile</li>
+                        <li>Bring back a lost celestial body 🪐</li>
+                        <li>⏱️ Estimated suffering: <b>12 minutes</b> per blade. He-he ;/</li>
+                    </ul>
+
+                    <div class="ds-omen">
+                        <b>❗ A Warning to the Unkindled</b><br>
+                        The keeper from <a class="ds-turn" href="c1-2.html">Challenge I [2]</a> must be <b>running</b>.<br>
+                        The old ledger (database <code>Planets</code>, table <code>Planet</code>) stays untouched. You forge a <b>new</b> ledger: database <code>Planetarium</code>.<br>
+                        <span class="cs-only">⚔️ C# — you need the <b>.NET 9 SDK</b> and the EF Core tool: <code>dotnet tool install --global dotnet-ef</code>.</span>
+                        <span class="ts-only">🟦 TypeScript — you need <b>Node 26</b> &amp; <b>TypeScript 7</b>.</span><br>
+                        <b>Walking both blades?</b> They share the same new ledger. Walk the C# blade first, or drop the ledger between them (see <a class="ds-turn" href="#cleansing">Cleansing</a>).
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-api">🎇 The API</h2>
+                    <h4>I. Conjure the artifact</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>cd 1warm-up
+dotnet new web -n Planetarium.Docker.Api -o Planetarium.Docker.Api
+cd Planetarium.Docker.Api
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 9.0.0
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.0</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>cd 1warm-up
+mkdir Planetarium.Api.ts
+cd Planetarium.Api.ts
+npm init -y
+npm install express mssql
+npm install --save-dev typescript @types/node @types/express @types/mssql</code></pre></div>
+                    </div>
+                    <ul>
+                        <li class="cs-only">⚔️ <code>dotnet new web</code> — the smallest ASP.NET Core app. A Minimal API.</li>
+                        <li class="cs-only">⚔️ <code>EntityFrameworkCore.SqlServer</code> — EF Core speaks to SQL Server for you. <code>.Design</code> — needed by the <code>dotnet ef</code> tool.</li>
+                        <li class="ts-only">🟦 <code>express</code> — the tiny web server. <code>mssql</code> — the SQL Server driver from Challenge I [3].</li>
+                    </ul>
+
+                    <h4>II. Put the artifacts in your pocket</h4>
+                    <p>1. The scroll of the ancient astronomers: <a class="ds-turn" href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/1warm-up/Planetarium.Docker.Api/planets.json" target="_blank">planets.json</a>. Eight bodies. For now.</p>
+                    <p>2. The model of a celestial body:</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Planet.cs</div><pre><code>public class Planet
+{
+    public int Id { get; set; }
+    public int PlanetID { get; set; }
+    public string Name { get; set; } = "";
+    public double MassEarths { get; set; }
+    public double RadiusKm { get; set; }
+    public double DistanceAU { get; set; }
+    public bool HasRings { get; set; }
+    public string? Atmosphere { get; set; }
+    public string? DiscoveredBy { get; set; }
+    public int? DiscoveryYear { get; set; }
+    public int? DGD { get; set; }
+}
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Planet.ts</div><pre><code>export interface Planet {
+    PlanetID: number;
+    Name: string;
+    MassEarths: number;
+    RadiusKm: number;
+    DistanceAU: number;
+    HasRings: boolean;
+    Atmosphere: string | null;
+    DiscoveredBy: string | null;
+    DiscoveryYear: number | null;
+}
+</code></pre></div>
+                    </div>
+                    <p class="cs-only">⚔️ <code>Id</code> is the row number in the ledger. <code>PlanetID</code> is the number from the scroll.</p>
+
+                    <h4>III. The shape of the new ledger</h4>
+                    <div class="cs-only">
+                        <p>⚔️ The <code>DbContext</code> is your door to the database. Each <code>DbSet</code> becomes a table. <code>SeedState</code> remembers which scroll was seeded last.</p>
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · PlanetariumDbContext.cs</div><pre><code>using Microsoft.EntityFrameworkCore;
+
+public class PlanetariumDbContext : DbContext
+{
+    public PlanetariumDbContext(DbContextOptions&lt;PlanetariumDbContext&gt; options)
+        : base(options) { }
+
+    public DbSet&lt;Planet&gt; Planets =&gt; Set&lt;Planet&gt;();
+    public DbSet&lt;SeedState&gt; SeedState =&gt; Set&lt;SeedState&gt;();
+}
+</code></pre></div>
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · SeedState.cs</div><pre><code>public class SeedState
+{
+    public int Id { get; set; }
+    public string JsonHash { get; set; } = "";
+
+    // 1. ADD THIS: EF Core needs this to "materialize" the entity from the DB
+    protected SeedState() { } 
+
+    // 2. KEEP THIS: This is the one you use in your code
+    public SeedState(string hash, DateTime date)
+    {
+        JsonHash = hash;
+        DateCreated = date;
+    }
+    public DateTime DateCreated { get; set; }
+}</code></pre></div>
+                    </div>
+                    <p class="ts-only">🟦 There is no EF Core here. In the next step, <code>HelpMe.ensureSchema</code> creates the <code>Planetarium</code> database and its tables (<code>Planets</code> &amp; <code>SeedState</code>) if they are missing. It is your hand-made migration.</p>
+
+                    <h4>IV. The seeder — <code>HelpMe</code></h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · HelpMe.cs</div><pre><code>using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+
+public static class HelpMe
+{
+    public static async Task SeedPlanetsAsync(PlanetariumDbContext db)
+    {
+        var jsonPath = Path.Combine(AppContext.BaseDirectory, "planets.json");
+        var json = await File.ReadAllTextAsync(jsonPath);
+
+        // Compute hash of JSON
+        using var sha = SHA256.Create();
+        var hash = Convert.ToHexString(sha.ComputeHash(Encoding.UTF8.GetBytes(json)));
+
+        // Get last seed state
+        var state = await db.SeedState.FirstOrDefaultAsync();
+
+        bool shouldSeed = state == null || state.JsonHash != hash;
+
+        if (!shouldSeed)
+        {
+            Console.WriteLine("🪐 The ledger is unchanged. No seeding needed.");
+            return;
+        }
+
+        // Parse JSON
+        var planets = JsonSerializer.Deserialize&lt;List&lt;Planet&gt;&gt;(json)!;
+
+        // Clear table and reseed
+        db.Planets.RemoveRange(db.Planets);
+        await db.SaveChangesAsync();
+
+        await db.Planets.AddRangeAsync(planets);
+
+        // Update seed state
+        if (state == null)
+        {
+            db.SeedState.Add(new SeedState(hash, DateTime.Now));
+        }
+        else
+        {
+            state.JsonHash = hash;
+            state.DateCreated = DateTime.Now;
+        }
+
+        await db.SaveChangesAsync();
+        Console.WriteLine($"🪐 The ledger was rewritten: {planets.Count} celestial bodies seeded.");
+    }
+}
+
+
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · HelpMe.ts</div><pre><code>import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import sql from "mssql";
+import type { Planet } from "./Planet.ts";
+
+export class HelpMe {
+    // The twin of EF Core "migrations": create the database and tables if they are missing.
+    // Same tables as the C# blade: Planets + SeedState.
+    static async ensureSchema(config: sql.config, database: string): Promise&lt;void&gt; {
+        const master = await new sql.ConnectionPool({ ...config, database: "master" }).connect();
+        await master.request()
+            .input("db", sql.NVarChar, database)
+            .query("IF DB_ID(@db) IS NULL EXEC('CREATE DATABASE [' + @db + ']')");
+        await master.close();
+
+        const pool = await new sql.ConnectionPool({ ...config, database }).connect();
+        await pool.request().query(`
+            IF OBJECT_ID('Planets') IS NULL
+                CREATE TABLE Planets (
+                    Id            INT IDENTITY(1,1) PRIMARY KEY,
+                    PlanetID      INT            NOT NULL,
+                    Name          NVARCHAR(MAX)  NOT NULL,
+                    MassEarths    FLOAT          NOT NULL,
+                    RadiusKm      FLOAT          NOT NULL,
+                    DistanceAU    FLOAT          NOT NULL,
+                    HasRings      BIT            NOT NULL,
+                    Atmosphere    NVARCHAR(MAX)  NULL,
+                    DiscoveredBy  NVARCHAR(MAX)  NULL,
+                    DiscoveryYear INT            NULL,
+                    DGD           INT            NULL
+                );
+            IF OBJECT_ID('SeedState') IS NULL
+                CREATE TABLE SeedState (
+                    Id          INT IDENTITY(1,1) PRIMARY KEY,
+                    JsonHash    NVARCHAR(MAX) NOT NULL,
+                    DateCreated DATETIME2     NOT NULL
+                );`);
+        await pool.close();
+    }
+
+    // Seed if the database is empty OR planets.json changed (same idea as the C# blade).
+    static async seedPlanets(pool: sql.ConnectionPool): Promise&lt;void&gt; {
+        const json = readFileSync("planets.json", "utf8");
+
+        // Compute hash of JSON (uppercase hex, like C# Convert.ToHexString)
+        const hash = createHash("sha256").update(json, "utf8").digest("hex").toUpperCase();
+
+        // Get last seed state
+        const state = (await pool.request().query("SELECT TOP 1 Id, JsonHash FROM SeedState")).recordset[0];
+
+        if (state &amp;&amp; state.JsonHash === hash) {
+            console.log("🪐 The ledger is unchanged. No seeding needed.");
+            return;
+        }
+
+        const planets: Planet[] = JSON.parse(json);
+
+        // Clear table and reseed — all or nothing, inside one transaction
+        const tx = new sql.Transaction(pool);
+        await tx.begin();
+        try {
+            await new sql.Request(tx).query("DELETE FROM Planets");
+            for (const p of planets) {
+                await new sql.Request(tx)
+                    .input("PlanetID", sql.Int, p.PlanetID)
+                    .input("Name", sql.NVarChar, p.Name)
+                    .input("MassEarths", sql.Float, p.MassEarths)
+                    .input("RadiusKm", sql.Float, p.RadiusKm)
+                    .input("DistanceAU", sql.Float, p.DistanceAU)
+                    .input("HasRings", sql.Bit, p.HasRings)
+                    .input("Atmosphere", sql.NVarChar, p.Atmosphere)
+                    .input("DiscoveredBy", sql.NVarChar, p.DiscoveredBy)
+                    .input("DiscoveryYear", sql.Int, p.DiscoveryYear)
+                    .query(`INSERT INTO Planets (PlanetID, Name, MassEarths, RadiusKm, DistanceAU, HasRings, Atmosphere, DiscoveredBy, DiscoveryYear)
+                            VALUES (@PlanetID, @Name, @MassEarths, @RadiusKm, @DistanceAU, @HasRings, @Atmosphere, @DiscoveredBy, @DiscoveryYear)`);
+            }
+
+            // Update seed state
+            const seed = new sql.Request(tx).input("hash", sql.NVarChar, hash);
+            await seed.query(state
+                ? "UPDATE SeedState SET JsonHash = @hash, DateCreated = SYSDATETIME()"
+                : "INSERT INTO SeedState (JsonHash, DateCreated) VALUES (@hash, SYSDATETIME())");
+
+            await tx.commit();
+        } catch (err) {
+            await tx.rollback();
+            throw err;
+        }
+        console.log(`🪐 The ledger was rewritten: ${planets.length} celestial bodies seeded.`);
+    }
+}
+</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>What’s happening here?
+                            <ul>
+                                <li>Read <code>planets.json</code> and compute its <b>SHA-256 hash</b> — a fingerprint. Change one letter, and the fingerprint changes.</li>
+                                <li>Compare it with the hash saved in <code>SeedState</code>. Same? Nothing to do.</li>
+                                <li>Different (or first run)? Clear the <code>Planets</code> table, write all bodies again, save the new hash.</li>
+                                <li class="ts-only">🟦 A <b>transaction</b> wraps it all. If one insert fails, nothing changes — no half-written ledger.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="ds-omen cs-only">
+                        <b>📜 A trap of the old wiki</b><br>
+                        The old scroll wrote the <code>else</code> without <code>{ }</code>. Then <code>state.DateCreated = …</code> ran <b>always</b> — and crashed on the first run, when <code>state</code> is <code>null</code>. Keep the braces.
+                    </div>
+
+                    <h4>V. Where does the keeper live?</h4>
+                    <div class="cs-only">
+                        <p>⚔️ Put the connection string in <code>appsettings.json</code>. Port <code>1437</code> — the keeper from Challenge I [2]. Database <code>Planetarium</code> — the new ledger.</p>
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · appsettings.json</div><pre><code>{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost,1437;Database=Planetarium;User=sa;Password=P@ssw0rd;TrustServerCertificate=True;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+</code></pre></div>
+                    </div>
+                    <p class="ts-only">🟦 Same as Challenge I [3]: <code>DB_SERVER</code> &amp; <code>DB_PORT</code>, default <code>localhost,1437</code>. The database name, <code>Planetarium</code>, is fixed in <code>Program.ts</code>.</p>
+
+                    <h4>VI. The whole API</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Program.cs</div><pre><code>using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// EF Core with SQL Server
+builder.Services.AddDbContext&lt;PlanetariumDbContext&gt;(options =&gt;
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+var app = builder.Build();
+
+// 1. Apply migrations automatically
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService&lt;PlanetariumDbContext&gt;();
+    db.Database.Migrate();
+
+    // 2. Seed JSON if database empty OR JSON changed
+    await HelpMe.SeedPlanetsAsync(db);
+}
+
+// Minimal API endpoint
+app.MapGet("/planets", async (PlanetariumDbContext db) =&gt;
+    await db.Planets.ToListAsync());
+
+app.Run();
+
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Program.ts</div><pre><code>import express from "express";
+import sql from "mssql";
+import { HelpMe } from "./HelpMe.ts";
+
+// Where does the keeper live? (same idea as Challenge I [3])
+// On your machine: localhost, port 1437. Inside Docker: planetarium-mssql-server, port 1433.
+const config: sql.config = {
+    server: process.env.DB_SERVER ?? "localhost",
+    port: Number(process.env.DB_PORT ?? "1437"),
+    user: "sa",
+    password: "P@ssw0rd",
+    options: { trustServerCertificate: true },
+};
+const database = "Planetarium";
+
+// 1. Create the database &amp; tables if missing (our "migrations")
+await HelpMe.ensureSchema(config, database);
+const pool = await new sql.ConnectionPool({ ...config, database }).connect();
+
+// 2. Seed JSON if database empty OR JSON changed
+await HelpMe.seedPlanets(pool);
+
+// Minimal API endpoint
+const app = express();
+app.get("/planets", async (_req, res) =&gt; {
+    // Same JSON shape as the C# blade (camelCase)
+    const result = await pool.request().query(`
+        SELECT Id AS id, PlanetID AS planetID, Name AS name, MassEarths AS massEarths,
+               RadiusKm AS radiusKm, DistanceAU AS distanceAU, HasRings AS hasRings,
+               Atmosphere AS atmosphere, DiscoveredBy AS discoveredBy,
+               DiscoveryYear AS discoveryYear, DGD AS dgd
+        FROM Planets ORDER BY PlanetID`);
+    res.json(result.recordset);
+});
+
+const port = Number(process.env.PORT ?? "8080");
+app.listen(port, () =&gt; console.log(`🔥 The Planetarium listens on http://localhost:${port}/planets`));
+</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>On startup: 1. make sure the ledger exists, 2. seed it if the scroll changed, 3. listen.</li>
+                        <li class="cs-only">⚔️ <code>db.Database.Migrate()</code> creates the <code>Planetarium</code> database and applies all migrations.</li>
+                        <li class="ts-only">🟦 <code>package.json</code> needs <code>"type": "module"</code> and the <code>build</code> / <code>start</code> scripts. Copy <code>tsconfig.json</code> from Challenge I [0].</li>
+                    </ul>
+
+                    <h4 class="cs-only">VII. Inscribe the first migration</h4>
+                    <div class="cs-only">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>dotnet tool install --global dotnet-ef
+dotnet ef migrations add InitialCreate</code></pre></div>
+                        <p>⚔️ EF Core reads your <code>DbContext</code> and writes a <code>Migrations/</code> folder: C# code that creates the tables. <code>Migrate()</code> runs it on startup.</p>
+                    </div>
+
+                    <h4>VIII. Awaken it on your machine</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>dotnet run</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>npm run build
+npm start</code></pre></div>
+                    </div>
+                    <p>Open <span class="cs-only"><a class="ds-turn" href="http://localhost:5121/planets" target="_blank">http://localhost:5121/planets</a> (the port is in <code>Properties/launchSettings.json</code>)</span><span class="ts-only"><a class="ds-turn" href="http://localhost:8080/planets" target="_blank">http://localhost:8080/planets</a></span>.</p>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision · the terminal</div><pre><code>🪐 The ledger was rewritten: 8 celestial bodies seeded.</code></pre></div>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision · the browser</div><pre><code>[
+  { "id": 1, "planetID": 1, "name": "Mercury", "massEarths": 0.055, ... },
+  { "id": 2, "planetID": 2, "name": "Venus", "massEarths": 0.815, ... },
+  ...
+  { "id": 8, "planetID": 8, "name": "Neptune", "massEarths": 17.15, ... }
+]</code></pre></div>
+                    <p>Stop it with <b>Ctrl+C</b>. Run it again — now it says <code>The ledger is unchanged</code>. The hash works.</p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-vessel">🐳 The Vessel</h2>
+                    <div class="cs-only">
+                        <p>⚔️ No Dockerfile this time. .NET can forge the image <b>itself</b>. The <code>.csproj</code> tells it how:</p>
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Planetarium.Docker.Api.csproj</div><pre><code>&lt;Project Sdk="Microsoft.NET.Sdk.Web"&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net9.0&lt;/TargetFramework&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+
+    &lt;!-- Enable built-in container support --&gt;
+    &lt;PublishProfile&gt;DefaultContainer&lt;/PublishProfile&gt;
+    &lt;ContainerRepository&gt;planetarium-api&lt;/ContainerRepository&gt;
+    &lt;ContainerImageTag&gt;latest&lt;/ContainerImageTag&gt;
+    &lt;ContainerPort&gt;8080&lt;/ContainerPort&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" /&gt;
+    &lt;PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0"&gt;
+      &lt;IncludeAssets&gt;runtime; build; native; contentfiles; analyzers; buildtransitive&lt;/IncludeAssets&gt;
+      &lt;PrivateAssets&gt;all&lt;/PrivateAssets&gt;
+    &lt;/PackageReference&gt;
+    &lt;PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;
+</code></pre></div>
+                        <ul>
+                            <li><code>ContainerRepository</code> + <code>ContainerImageTag</code> — the image name: <code>planetarium-api:latest</code>.</li>
+                            <li><code>ContainerPort</code> — the API listens on <code>8080</code> inside the vessel.</li>
+                        </ul>
+                    </div>
+                    <div class="ts-only">
+                        <p>🟦 Node has no built-in image forge. You write the recipe — like in Challenge I [3], plus <code>planets.json</code> and a port.</p>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Dockerfile</div><pre><code>FROM node:26-slim AS build-env
+WORKDIR /Planetarium
+
+# Copy the package files first, so npm ci is cached as its own layer
+COPY package.json package-lock.json ./
+# Restore everything: the compiler, express AND mssql
+RUN npm ci
+# Copy everything else
+COPY . ./
+# Compile TypeScript into the dist folder
+RUN npm run build
+
+# Build runtime image (no compiler)
+FROM node:26-slim AS runtime
+WORKDIR /Planetarium
+COPY package.json package-lock.json ./
+# Only the packages needed to RUN (express, mssql)
+RUN npm ci --omit=dev
+COPY --from=build-env /Planetarium/dist ./dist
+# The seeder reads planets.json at startup
+COPY planets.json .
+ENV PORT=8080
+EXPOSE 8080
+ENTRYPOINT ["node", "dist/Program.js"]
+</code></pre></div>
+                        <p>🟦 And a <code>.dockerignore</code> with <code>node_modules</code> and <code>dist</code>.</p>
+                    </div>
+                    <h4>I. Forge the image</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>dotnet publish -t:PublishContainer</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker build -t planetarium-api-ts .</code></pre></div>
+                    </div>
+                    <h4>II. Summon the vessel on the shared path</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker run -d \
+  --name planetarium-api \
+  --network unkindled-shared-network \
+  -p 5000:8080 \
+  -e "ConnectionStrings__DefaultConnection=Server=planetarium-mssql-server,1433;Database=Planetarium;User=sa;Password=P@ssw0rd;TrustServerCertificate=True;" \
+  planetarium-api:latest</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker run -d \
+  --name planetarium-api-ts \
+  --network unkindled-shared-network \
+  -p 5001:8080 \
+  -e DB_SERVER=planetarium-mssql-server \
+  -e DB_PORT=1433 \
+  planetarium-api-ts</code></pre></div>
+                    </div>
+                    <ul>
+                        <li class="cs-only">⚔️ <code>ConnectionStrings__DefaultConnection</code> — the double underscore <code>__</code> means "go one level deeper" in <code>appsettings.json</code>. The environment variable wins over the file.</li>
+                        <li>Inside the vessel, the keeper is <code>planetarium-mssql-server,1433</code> — by name, on the shared path. Like in Challenge I [3].</li>
+                    </ul>
+                    <p>Open <span class="cs-only"><a class="ds-turn" href="http://localhost:5000/planets" target="_blank">http://localhost:5000/planets</a></span><span class="ts-only"><a class="ds-turn" href="http://localhost:5001/planets" target="_blank">http://localhost:5001/planets</a></span>. Listen to it:</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker logs planetarium-api</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker logs planetarium-api-ts</code></pre></div>
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="seed-pluto">🪐 Seed Pluto</h2>
+                    <p class="italic">In 2006 the astronomers of the mortal realm cast Pluto out. The Unkindled remember.</p>
+                    <h4>I. Add the lost body to the end of <code>planets.json</code></h4>
+                    <p>Put a comma after Neptune’s <code>}</code>, then add:</p>
+                    <div class="ds-code "><div class="ds-code-label">📜 planets.json</div><pre><code>  {
+    "PlanetID": 9,
+    "Name": "Pluto",
+    "MassEarths": 0.00218,
+    "RadiusKm": 1188.3,
+    "DistanceAU": 39.48,
+    "HasRings": false,
+    "Atmosphere": "Nitrogen, Methane, Carbon Monoxide",
+    "DiscoveredBy": "Clyde Tombaugh",
+    "DiscoveryYear": 1930
+  }</code></pre></div>
+                    <h4>II. Wake the API again</h4>
+                    <p><b>On your machine:</b> stop it (<b>Ctrl+C</b>) and run it again.</p>
+                    <p><b>In the vessel:</b> <code>planets.json</code> is baked into the image. Forge it again, and summon a fresh vessel:</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker rm -f planetarium-api
+dotnet publish -t:PublishContainer
+docker run -d --name planetarium-api --network unkindled-shared-network -p 5000:8080 \
+  -e "ConnectionStrings__DefaultConnection=Server=planetarium-mssql-server,1433;Database=Planetarium;User=sa;Password=P@ssw0rd;TrustServerCertificate=True;" \
+  planetarium-api:latest</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker rm -f planetarium-api-ts
+docker build -t planetarium-api-ts .
+docker run -d --name planetarium-api-ts --network unkindled-shared-network -p 5001:8080 \
+  -e DB_SERVER=planetarium-mssql-server -e DB_PORT=1433 \
+  planetarium-api-ts</code></pre></div>
+                    </div>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision · the logs</div><pre><code>🪐 The ledger was rewritten: 9 celestial bodies seeded.</code></pre></div>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision · /planets</div><pre><code>[
+  { "id": 9,  "planetID": 1, "name": "Mercury", ... },
+  ...
+  { "id": 16, "planetID": 8, "name": "Neptune", ... },
+  { "id": 17, "planetID": 9, "name": "Pluto", "massEarths": 0.00218,
+    "discoveredBy": "Clyde Tombaugh", "discoveryYear": 1930, ... }
+]</code></pre></div>
+                    <div class="ds-omen">
+                        <b>🔮 What just happened?</b><br>
+                        The scroll changed → its hash changed → the seeder rewrote the ledger. Nine bodies.<br>
+                        The <b>old</b> ledger (<code>Planets</code>, read by Challenge I [3]) still holds eight. The <b>new</b> ledger, <code>Planetarium</code>, holds the truth. Remember its name. Something in the trembling skies reads it…
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="cleansing">🧹 Cleansing the Ash</h2>
+                    <div class="ds-omen">
+                        <b>❗ Keep the ledger</b><br>
+                        The Boss needs the keeper <b>and</b> the <code>Planetarium</code> ledger with nine bodies. Remove only the API vessel and image.
+                    </div>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker stop planetarium-api
+docker rm planetarium-api
+docker rmi planetarium-api:latest</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker stop planetarium-api-ts
+docker rm planetarium-api-ts
+docker rmi planetarium-api-ts</code></pre></div>
+                    </div>
+                    <h4>Start the ledger from zero (only if you must)</h4>
+                    <div class="ds-code "><div class="ds-code-label">🐳 Docker</div><pre><code>docker exec -it planetarium-mssql-server /opt/mssql-tools18/bin/sqlcmd \
+  -S localhost -U sa -P "P@ssw0rd" -C \
+  -Q "DROP DATABASE Planetarium"</code></pre></div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="choices">🌷 Choices Of Destiny</h2>
+                    <p>Congrats! You walked the cursed path and came back with a lost world in your hands.<br>
+                    Your soul burns brighter than a Knight’s. The skies above begin to tremble…</p>
+                    <h4>🏠 One road remains.</h4>
+                    <p><b>💀 The Boss — Omen of the Lost World</b><br>
+                    If you feel ready to face the trembling skies:<br>
+                    <span class="opacity-50">→ Turn to the Boss Fight — not yet forged</span></p>
+                    <p><b>📜 Scroll 0 - The Way Back</b><br>
+                    If your console vessel needs another look:<br>
+                    <a class="ds-turn" href="c1-3.html">→ Return to Challenge I [3]</a></p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-5 pt-5 text-center">
+                    <div class="ds-divider"></div>
+                    <p class="page-number">Page [☠️]</p>
+                    <a href="../../index.html" class="ds-button mt-3">Return to Bonfire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="../../js/audio.js"></script>
+    <script src="../../js/code-copy.js?v=2"></script>
+    <script src="../../js/chapter-steps.js?v=4"></script>
+</body>
+</html>
