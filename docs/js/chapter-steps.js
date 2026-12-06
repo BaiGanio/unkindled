@@ -6,8 +6,8 @@
         I: [
             { id: '0', label: 'I [0]', title: 'Console app in Docker', href: 'c1-0.html' },
             { id: '1', label: 'I [1]', title: 'SQL Server standalone', href: 'c1-1.html' },
-            { id: '2', label: 'I [2]', title: 'SQL Server + init DB', href: null },
-            { id: '3', label: 'I [3]', title: 'Consume DB via console', href: null },
+            { id: '2', label: 'I [2]', title: 'SQL Server + init DB', href: 'c1-2.html' },
+            { id: '3', label: 'I [3]', title: 'Consume DB via console', href: 'c1-3.html' },
             { id: 'skull', label: '☠️', title: 'Minimal API + DB seed — optional… or is it?', href: null, cursed: true },
             { id: 'boss', label: '💀 Boss', title: 'Omen of the Lost World', href: null },
         ],

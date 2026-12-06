@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unkindled | Challenge I [3]</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Cinzel for headings, EB Garamond for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/common.css?v=4">
+    <!-- Blade (language) picker: runs early so the page does not flash both languages -->
+    <script src="../../js/blade.js?v=2"></script>
+
+    <link rel="stylesheet" href="../../css/challenge.css?v=2">
+</head>
+<body>
+    <a id="top"></a>
+    <audio id="bg-music" loop>
+        <source src="../../sounds/music-file.mp3" type="audio/mpeg">
+    </audio>
+    <div class="d-flex">
+        <div id="content">
+            <nav class="ds-horizontal-nav mb-5">
+                <div class="ds-nav-container">
+                    <a href="../../index.html" class="ds-nav-link ds-nav-home" title="Return to Bonfire">🔥 Return to Bonfire</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-first-ember" class="ds-nav-link">The First Ember</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#dockerfile" class="ds-nav-link">Dockerfile</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#awakening" class="ds-nav-link">Awakening</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#cleansing" class="ds-nav-link">Cleansing the Ash</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#choices" class="ds-nav-link">Choices Of Destiny</a>
+                </div>
+            </nav>
+
+            <div class="container py-5">
+                <!-- Header Section -->
+                <div class="text-center mb-5 fade-in-up">
+                    <h1 class="intro-title ds-gold-glow mb-0">🚀 Challenge I [3]</h1>
+                    <h2 class="h4 italic color-gold" style="font-family: 'Cinzel'; letter-spacing: 4px;">Consume the DB via a Console App</h2>
+                    <div class="ds-divider"></div>
+                    <p class="italic">The keeper remembers. Yet a memory nobody reads is only dust.<br>Forge a console vessel that walks the shared path, asks the keeper, and speaks the celestial bodies aloud.<br>Two blades. One trial. Choose yours below.</p>
+                </div>
+
+                <!-- Chapter steps: filled by js/chapter-steps.js -->
+                <nav class="ds-steps" data-chapter="I" data-current="3" aria-label="Chapter I steps"></nav>
+
+                <!-- Blade picker: shows only the chosen language below -->
+                <div class="ds-blade-picker text-center mb-5" role="tablist" aria-label="Choose your blade">
+                    <p class="italic mb-2">Choose your blade, Unkindled.</p>
+                    <button type="button" class="ds-button ds-blade" data-blade="cs" role="tab">⚔️ C#</button>
+                    <button type="button" class="ds-button ds-blade" data-blade="ts" role="tab">🟦 TypeScript</button>
+                </div>
+
+                <div class="ds-scroll">
+
+                    <h2>📘 Highlights</h2>
+                    <h4>🏗️ Project structure</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">📂 The map · ⚔️ C#</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    ├── 📂 mssql/                 (Challenge I [2])
+    └── 📂 ConsoleDb/
+        ├── 📄 ConsoleDb.Docker.csproj
+        ├── 🐳 Dockerfile
+        ├── 📄 .dockerignore
+        ├── 🪐 Planet.cs
+        └── 📄 Program.cs</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">📂 The map · 🟦 TypeScript</div><pre><code>📂 unkindled/  &lt;---=  You are here
+└── 📂 1warm-up/
+    ├── 📂 mssql/                 (Challenge I [2])
+    └── 📂 ConsoleDb.ts/
+        ├── 📄 package.json
+        ├── 📄 tsconfig.json
+        ├── 🐳 Dockerfile
+        ├── 📄 .dockerignore
+        ├── 🪐 Planet.ts
+        └── 📄 Program.ts</code></pre></div>
+                    </div>
+
+                    <h4>⚡ You shall learn to</h4>
+                    <ul>
+                        <li>Add a database driver to your project</li>
+                        <li>Read rows from SQL Server and print them</li>
+                        <li>Tell the app <b>where</b> the keeper lives with environment variables</li>
+                        <li>Run the same app on your machine <b>and</b> inside a vessel on the shared path</li>
+                        <li>Read the omen when the keeper does not answer</li>
+                        <li>⏱️ Estimated suffering: <b>7 minutes</b> per blade. He-he ;/</li>
+                    </ul>
+
+                    <div class="ds-omen">
+                        <b>❗ A Warning to the Unkindled</b><br>
+                        Ensure <a class="ds-turn" href="c1-0.html">Challenge I [0]</a> is completed. Steps are not taken back here!<br>
+                        Ensure the keeper from <a class="ds-turn" href="c1-2.html">Challenge I [2]</a> is <b>running</b>: <code>docker compose ps</code> in <code>1warm-up/mssql</code>.<br>
+                        <span class="cs-only">⚔️ C# — you need the <b>.NET 8 SDK</b> (or newer).</span>
+                        <span class="ts-only">🟦 TypeScript — you need <b>Node 26</b> &amp; <b>TypeScript 7</b>.</span>
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-first-ember">🎇 The First Ember</h2>
+                    <h4>I. Conjure the artifact of consumption</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>cd 1warm-up
+dotnet new console -n ConsoleDb.Docker -o ConsoleDb
+cd ConsoleDb
+dotnet add package Microsoft.Data.SqlClient</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>cd 1warm-up
+mkdir ConsoleDb.ts
+cd ConsoleDb.ts
+npm init -y
+npm install mssql
+npm install --save-dev typescript @types/node @types/mssql</code></pre></div>
+                    </div>
+                    <ul>
+                        <li class="cs-only">⚔️ <code>Microsoft.Data.SqlClient</code> — the driver that lets .NET speak to SQL Server.</li>
+                        <li class="ts-only">🟦 <code>mssql</code> — the driver that lets Node speak to SQL Server. It is a normal dependency: the app needs it to <b>run</b>.</li>
+                        <li class="ts-only">🟦 <code>@types/mssql</code> — only the type hints for the compiler. A dev dependency: needed only to <b>build</b>.</li>
+                    </ul>
+
+                    <h4>II. Inscribe the runes of power</h4>
+                    <p>1. Bring the model from Challenge I [0]: <span class="cs-only"><a class="ds-turn" href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/1warm-up/Console/Planet.cs" target="_blank">Planet.cs</a></span><span class="ts-only"><a class="ds-turn" href="https://raw.githubusercontent.com/BaiGanio/unkindled/master/1warm-up/Console.ts/Planet.ts" target="_blank">Planet.ts</a></span>. Copy it into this folder.</p>
+                    <p>2. <span class="cs-only">Replace <code>Program.cs</code></span><span class="ts-only">Create <code>Program.ts</code></span> with:</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Program</div><pre><code>using Microsoft.Data.SqlClient;
+
+// Where does the keeper live?
+// On your machine: localhost, port 1437 (Challenge I [2]).
+// Inside Docker:   planetarium-mssql-server, port 1433 (set with -e at docker run).
+string host = Environment.GetEnvironmentVariable("DB_SERVER") ?? "localhost";
+string port = Environment.GetEnvironmentVariable("DB_PORT") ?? "1437";
+string connectionString =
+    $"Server={host},{port};Database=Planets;User Id=sa;Password=P@ssw0rd;TrustServerCertificate=True;";
+
+List&lt;Planet&gt; planets = [];
+
+try
+{
+    using var connection = new SqlConnection(connectionString);
+    await connection.OpenAsync();
+    Console.WriteLine($"🔥 Connected to the keeper at {host},{port}");
+
+    var query = "SELECT PlanetID, Name, MassEarths, RadiusKm, DistanceAU, HasRings, Atmosphere FROM Planet ORDER BY PlanetID;";
+    using var cmd = new SqlCommand(query, connection);
+    using var reader = await cmd.ExecuteReaderAsync();
+
+    while (await reader.ReadAsync())
+    {
+        planets.Add(new Planet
+        {
+            PlanetID = reader.GetInt32(0),
+            Name = reader.GetString(1),
+            MassEarths = (double)reader.GetDecimal(2),
+            RadiusKm = (double)reader.GetDecimal(3),
+            DistanceAU = (double)reader.GetDecimal(4),
+            HasRings = reader.GetBoolean(5),
+            Atmosphere = reader.GetString(6)
+        });
+    }
+}
+catch (SqlException ex)
+{
+    Console.WriteLine($"💀 The keeper does not answer at {host},{port}: {ex.Message}");
+    Console.WriteLine("   Is Challenge I [2] still running? Try: docker compose ps");
+    Console.WriteLine("   Inside Docker? Did you add --network unkindled-shared-network?");
+    return 1;
+}
+
+Console.WriteLine(new string('-', 90));
+// Column headers
+Console.WriteLine(
+    $"{ "ID",-4}  " +
+    $"{ "Name",-10}  " +
+    $"{ "Mass(E)",-8}  " +
+    $"{ "Radius(km)",-12}  " +
+    $"{ "Dist(AU)",-8}  " +
+    $"{ "Rings",-6}  " +
+    $"{ "Atmosphere",-30}"
+);
+Console.WriteLine(new string('-', 90));
+
+foreach (var p in planets)
+{
+    Console.WriteLine(
+        $"{p.PlanetID,-4}  " +
+        $"{p.Name,-10}  " +
+        $"{p.MassEarths,-8:0.###}  " +
+        $"{p.RadiusKm,-12:0.##}  " +
+        $"{p.DistanceAU,-8:0.##}  " +
+        $"{(p.HasRings == true ? "Yes" : "No"),-6}  " +
+        $"{p.Atmosphere,-30}"
+    );
+}
+
+Console.WriteLine(new string('-', 90));
+Console.WriteLine($"Scan complete. {planets.Count} celestial bodies found.");
+if (planets.Count &lt; 9)
+{
+    Console.ForegroundColor = ConsoleColor.DarkGray;
+    Console.WriteLine("...yet the ancient scrolls speak of nine.");
+    Console.ResetColor();
+}
+return 0;
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Program</div><pre><code>import sql from "mssql";
+import type { Planet } from "./Planet.ts";
+
+// Where does the keeper live?
+// On your machine: localhost, port 1437 (Challenge I [2]).
+// Inside Docker:   planetarium-mssql-server, port 1433 (set with -e at docker run).
+const host = process.env.DB_SERVER ?? "localhost";
+const port = Number(process.env.DB_PORT ?? "1437");
+
+const config: sql.config = {
+    server: host,
+    port: port,
+    database: "Planets",
+    user: "sa",
+    password: "P@ssw0rd",
+    options: { trustServerCertificate: true },
+};
+
+// Like C# "0.###": round to max N decimals, drop trailing zeros
+const num = (v: number | null | undefined, d: number) =&gt; String(Number((v ?? 0).toFixed(d)));
+
+let planets: Planet[] = [];
+
+try {
+    const pool = await sql.connect(config);
+    console.log(`🔥 Connected to the keeper at ${host},${port}`);
+
+    const query = "SELECT PlanetID, Name, MassEarths, RadiusKm, DistanceAU, HasRings, Atmosphere FROM Planet ORDER BY PlanetID;";
+    const result = await pool.request().query&lt;Planet&gt;(query);
+    planets = result.recordset;
+
+    await pool.close();
+} catch (err) {
+    console.log(`💀 The keeper does not answer at ${host},${port}: ${(err as Error).message}`);
+    console.log("   Is Challenge I [2] still running? Try: docker compose ps");
+    console.log("   Inside Docker? Did you add --network unkindled-shared-network?");
+    process.exit(1);
+}
+
+console.log("-".repeat(90));
+// Column headers
+console.log(
+    `${"ID".padEnd(4)}  ` +
+    `${"Name".padEnd(10)}  ` +
+    `${"Mass(E)".padEnd(8)}  ` +
+    `${"Radius(km)".padEnd(12)}  ` +
+    `${"Dist(AU)".padEnd(8)}  ` +
+    `${"Rings".padEnd(6)}  ` +
+    `${"Atmosphere".padEnd(30)}`
+);
+console.log("-".repeat(90));
+
+for (const p of planets) {
+    console.log(
+        `${String(p.PlanetID).padEnd(4)}  ` +
+        `${(p.Name ?? "").padEnd(10)}  ` +
+        `${num(p.MassEarths, 3).padEnd(8)}  ` +
+        `${num(p.RadiusKm, 2).padEnd(12)}  ` +
+        `${num(p.DistanceAU, 2).padEnd(8)}  ` +
+        `${(p.HasRings ? "Yes" : "No").padEnd(6)}  ` +
+        `${(p.Atmosphere ?? "").padEnd(30)}`
+    );
+}
+
+console.log("-".repeat(90));
+console.log(`Scan complete. ${planets.length} celestial bodies found.`);
+if (planets.length &lt; 9) {
+    console.log("\x1b[90m...yet the ancient scrolls speak of nine.\x1b[0m");
+}
+</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>What’s happening here?
+                            <ul>
+                                <li><code>DB_SERVER</code> &amp; <code>DB_PORT</code> — environment variables. If they are missing, the app looks at <code>localhost,1437</code> — the port from Challenge I [2].</li>
+                                <li class="cs-only">⚔️ <code>SqlConnection</code> opens the door. <code>SqlCommand</code> asks the question. <code>SqlDataReader</code> reads the answer row by row.</li>
+                                <li class="ts-only">🟦 <code>sql.connect</code> opens a pool of connections. <code>query&lt;Planet&gt;</code> asks the question. <code>recordset</code> holds all the rows.</li>
+                                <li><code>TrustServerCertificate</code> / <code>trustServerCertificate</code> — trust the keeper’s self-made certificate. Like <code>-C</code> in <code>sqlcmd</code>.</li>
+                                <li>If the keeper does not answer, you get an omen with a hint, not a wall of red text.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p>3. Bind the project. <span class="cs-only">The <code>.csproj</code> now holds the driver.</span><span class="ts-only"><code>package.json</code> needs <code>"type": "module"</code> and two scripts. Copy <code>tsconfig.json</code> from Challenge I [0].</span></p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Project</div><pre><code>&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+    &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+    &lt;Nullable&gt;enable&lt;/Nullable&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · package.json</div><pre><code>{
+  "name": "console-db-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/Program.js"
+  },
+  "dependencies": {
+    "mssql": "^12.8.4"
+  },
+  "devDependencies": {
+    "@types/mssql": "^12.3.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
+</code></pre></div>
+                    </div>
+
+                    <h4>III. Invoke the spell on your machine</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>dotnet run</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>npm run build
+npm start</code></pre></div>
+                    </div>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision · same for both blades</div><pre><code>🔥 Connected to the keeper at localhost,1437
+------------------------------------------------------------------------------------------
+ID    Name        Mass(E)   Radius(km)    Dist(AU)  Rings   Atmosphere
+------------------------------------------------------------------------------------------
+1     Mercury     0.055     2439.7        0.39      No      Oxygen, Sodium, Hydrogen
+2     Venus       0.815     6051.8        0.72      No      CO2, Nitrogen
+3     Earth       1         6371          1         No      Nitrogen, Oxygen
+4     Mars        0.107     3389.5        1.52      No      CO2, Nitrogen, Argon
+5     Jupiter     317.8     69911         5.2       Yes     Hydrogen, Helium
+6     Saturn      95.16     58232         9.58      Yes     Hydrogen, Helium
+7     Uranus      14.54     25362         19.22     Yes     Hydrogen, Helium, Methane
+8     Neptune     17.15     24622         30.05     Yes     Hydrogen, Helium, Methane
+------------------------------------------------------------------------------------------
+Scan complete. 8 celestial bodies found.
+...yet the ancient scrolls speak of nine.</code></pre></div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="dockerfile">🐳 Dockerfile Explained</h2>
+                    <h4>Create a file named <code>.dockerignore</code> — keep the junk out of the vessel</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · .dockerignore</div><pre><code>bin
+obj</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · .dockerignore</div><pre><code>node_modules
+dist</code></pre></div>
+                    </div>
+                    <h4>Create a file named <code>Dockerfile</code></h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+WORKDIR /ConsoleDb
+
+# Copy the project file first, so restore is cached as its own layer
+COPY ConsoleDb.Docker.csproj ./
+# Restore the packages (Microsoft.Data.SqlClient)
+RUN dotnet restore
+# Copy everything else
+COPY . ./
+# Build and publish a release into the out folder
+RUN dotnet publish -c Release -o out --no-restore
+
+# Build runtime image (no SDK)
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+WORKDIR /ConsoleDb
+COPY --from=build-env /ConsoleDb/out .
+ENTRYPOINT ["dotnet", "ConsoleDb.Docker.dll"]
+</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript · Dockerfile</div><pre><code>FROM node:26-slim AS build-env
+WORKDIR /ConsoleDb
+
+# Copy the package files first, so npm ci is cached as its own layer
+COPY package.json package-lock.json ./
+# Restore everything: the compiler AND mssql
+RUN npm ci
+# Copy everything else
+COPY . ./
+# Compile TypeScript into the dist folder
+RUN npm run build
+
+# Build runtime image (no compiler)
+FROM node:26-slim AS runtime
+WORKDIR /ConsoleDb
+COPY package.json package-lock.json ./
+# Only the packages needed to RUN (mssql). No TypeScript, no @types.
+RUN npm ci --omit=dev
+COPY --from=build-env /ConsoleDb/dist ./dist
+ENTRYPOINT ["node", "dist/Program.js"]
+</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>What’s new since Challenge I [0]?
+                            <ul>
+                                <li class="cs-only">⚔️ You copy only the <code>.csproj</code> first and run <code>dotnet restore</code>. Docker caches this layer. Change your code, and the packages are not downloaded again.</li>
+                                <li class="cs-only">⚔️ <code>--no-restore</code> — publish uses the packages you already restored.</li>
+                                <li class="ts-only">🟦 The runtime stage runs <code>npm ci --omit=dev</code>. In I [0] the app needed no packages to run. Now it needs <code>mssql</code> — but still no compiler and no <code>@types</code>.</li>
+                                <li>There is no <code>planets.json</code> to copy. The knowledge now lives in the keeper.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="awakening">😴 Awakening</h2>
+                    <h4>I. Forge the image</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker build -t consoledb-image .</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker build -t consoledb-ts-image .</code></pre></div>
+                    </div>
+                    <h4>II. Summon the vessel on the shared path</h4>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker run -it --rm \
+  --network unkindled-shared-network \
+  -e DB_SERVER=planetarium-mssql-server \
+  -e DB_PORT=1433 \
+  consoledb-image</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker run -it --rm \
+  --network unkindled-shared-network \
+  -e DB_SERVER=planetarium-mssql-server \
+  -e DB_PORT=1433 \
+  consoledb-ts-image</code></pre></div>
+                    </div>
+                    <ul>
+                        <li>Why not <code>localhost,1437</code> here?
+                            <ul>
+                                <li>Inside a vessel, <code>localhost</code> is the vessel itself. The keeper is not there.</li>
+                                <li>On the shared path, vessels call each other by <b>name</b>: <code>planetarium-mssql-server</code>.</li>
+                                <li>And they talk on the keeper’s <b>inner</b> port, <code>1433</code>. Port <code>1437</code> exists only on your machine.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="ds-code "><div class="ds-code-label">👁️ The vision · same for both blades</div><pre><code>🔥 Connected to the keeper at planetarium-mssql-server,1433
+------------------------------------------------------------------------------------------
+ID    Name        Mass(E)   Radius(km)    Dist(AU)  Rings   Atmosphere
+------------------------------------------------------------------------------------------
+1     Mercury     0.055     2439.7        0.39      No      Oxygen, Sodium, Hydrogen
+2     Venus       0.815     6051.8        0.72      No      CO2, Nitrogen
+3     Earth       1         6371          1         No      Nitrogen, Oxygen
+4     Mars        0.107     3389.5        1.52      No      CO2, Nitrogen, Argon
+5     Jupiter     317.8     69911         5.2       Yes     Hydrogen, Helium
+6     Saturn      95.16     58232         9.58      Yes     Hydrogen, Helium
+7     Uranus      14.54     25362         19.22     Yes     Hydrogen, Helium, Methane
+8     Neptune     17.15     24622         30.05     Yes     Hydrogen, Helium, Methane
+------------------------------------------------------------------------------------------
+Scan complete. 8 celestial bodies found.
+...yet the ancient scrolls speak of nine.</code></pre></div>
+                    <div class="ds-omen">
+                        <b>💀 The keeper does not answer?</b><br>
+                        <code>server was not found</code> / <code>ENOTFOUND</code> — you forgot <code>--network unkindled-shared-network</code>, or the keeper sleeps. Check <code>docker compose ps</code> in <code>1warm-up/mssql</code>.<br>
+                        <code>Login failed for user 'sa'</code> — the password in your code does not match the one in <code>docker-compose.yaml</code>.<br>
+                        <code>Invalid object name 'Planet'</code> — the helper <code>db-init</code> did not run. See Awakening in <a class="ds-turn" href="c1-2.html#awakening">Challenge I [2]</a>.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="cleansing">🧹 Cleansing the Ash</h2>
+                    <p class="italic">The vessel removed itself (<code>--rm</code>). Only the image remains.</p>
+                    <div class="ds-pair">
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker rmi consoledb-image</code></pre></div>
+                        <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>docker rmi consoledb-ts-image</code></pre></div>
+                    </div>
+                    <div class="ds-omen">
+                        <b>❗ Keep the keeper</b><br>
+                        Do not cleanse Challenge I [2] yet. The trials ahead still need its memory.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="choices">🌷 Choices Of Destiny</h2>
+                    <p>Congrats! Your vessel speaks with the keeper. Your soul glimmers a bit brighter.<br>
+                    Yet you counted eight. And the vessel whispered of nine…</p>
+                    <h4>🏠 Two roads part before you.</h4>
+                    <p><b>💀 The Boss — Omen of the Lost World</b><br>
+                    If you feel ready to face the trembling skies:<br>
+                    <span class="opacity-50">→ Turn to the Boss Fight — not yet forged</span></p>
+                    <p><b>☠️ The Cursed Path</b> — optional… or is it?<br>
+                    If you wish to find what the ancient scrolls speak of:<br>
+                    <span class="opacity-50">→ Turn to ☠️ — not yet forged</span></p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-5 pt-5 text-center">
+                    <div class="ds-divider"></div>
+                    <p class="page-number">Page [13]</p>
+                    <a href="../../index.html" class="ds-button mt-3">Return to Bonfire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="../../js/audio.js"></script>
+    <script src="../../js/code-copy.js?v=2"></script>
+    <script src="../../js/chapter-steps.js?v=3"></script>
+</body>
+</html>
