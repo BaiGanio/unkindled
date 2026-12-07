@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unkindled | Chapter I · Celestial Bodies</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Cinzel for headings, EB Garamond for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../theme.css">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../css/common.css?v=4">
+
+    <link rel="stylesheet" href="../../css/challenge.css?v=4">
+</head>
+<body>
+    <a id="top"></a>
+    <audio id="bg-music" loop>
+        <source src="../../sounds/music-file.mp3" type="audio/mpeg">
+    </audio>
+    <div class="d-flex">
+        <div id="content">
+            <nav class="ds-horizontal-nav mb-5">
+                <div class="ds-nav-container">
+                    <a href="../../index.html" class="ds-nav-link ds-nav-home" title="Return to Bonfire">🔥 Return to Bonfire</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-tale" class="ds-nav-link">The Tale</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#arsenal" class="ds-nav-link">Your Arsenal</a>
+                    <div class="ds-v-divider"></div>
+                    <a href="#the-path" class="ds-nav-link">The Path</a>
+                </div>
+            </nav>
+
+            <div class="container py-5">
+                <div class="text-center mb-5 fade-in-up">
+                    <p class="page-number color-gold mb-1">𝔚𝔞𝔯𝔪 𝔘𝔭 🔥</p>
+                    <h1 class="intro-title ds-gold-glow mb-0">I. Celestial Bodies</h1>
+                    <h2 class="h4 italic color-gold" style="font-family: 'Cinzel'; letter-spacing: 4px;">.NET · TypeScript ↔ DB ↔ 🐳 Docker</h2>
+                    <div class="ds-divider"></div>
+                    <p class="italic">Rank: <b>Pawn → Knight</b> · · · Power: <b>[3]</b> · · · Six trials. One omen.</p>
+                </div>
+
+                <!-- Chapter steps: filled by js/chapter-steps.js -->
+                <nav class="ds-steps" data-chapter="I" data-current="hub" aria-label="Chapter I steps"></nav>
+
+                <div class="ds-scroll">
+
+                    <h2 id="the-tale">📜 The Tale</h2>
+                    <p class="italic">A tale of a lone Unkindled, who seeks to bind a humble console app within a vessel of iron and flame.</p>
+                    <p><b>In the fading age of code</b>, even the humblest console app is vulnerable to chaos — broken dependencies, corrupted environments, and machines that forget their purpose.</p>
+                    <p>To bind such an app within a Docker container is to grant it form and stability. A vessel untouched by the decay of the outside world. Inside this iron shell, the app runs the same in every realm, immune to the whims of hosts and hardware.</p>
+                    <p>Yet a vessel alone remembers nothing. You shall wake a <b>keeper of records</b>, teach your vessels to walk a shared path to it — and in the end, face an omen that hangs above the skies themselves.</p>
+                    <p class="italic">For what is containerization, if not a shield against the entropy of the digital abyss?</p>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="arsenal">⚔️ Your Arsenal</h2>
+                    <ul>
+                        <li>🐳 <b>Docker Desktop</b> (or another Docker daemon) with <b>Docker Compose</b> — check: <code>docker info</code>, <code>docker compose version</code></li>
+                        <li>⚔️ <b>.NET 10 SDK</b> (LTS) — check: <code>dotnet --info</code></li>
+                        <li>🟦 <b>Node 26</b> &amp; npm — check: <code>node --version</code></li>
+                        <li>A terminal and a text editor (VS Code or any other)</li>
+                        <li>A computer? He-he ;/</li>
+                    </ul>
+                    <div class="ds-omen">
+                        <b>⚔️ 🟦 Choose your blade</b><br>
+                        Every trial with code shows a <b>C#</b> and a <b>TypeScript</b> path. Pick one at the top of the trial — the book remembers your choice. Trials without code (SQL Server) are the same for both blades.
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+
+                    <h2 id="the-path">🗺️ The Path</h2>
+                    <div class="ds-path">
+                        <a class="ds-card-step " href="c1-0.html">
+                            <div class="ds-card-num">I [0]</div>
+                            <div class="ds-card-body">
+                                <h3>Containerize a Console App</h3>
+                                <p>Forge your first vessel: a console app that reads the celestial bodies from a scroll — inside a multi-stage Docker image.</p>
+                                <p class="ds-card-meta">⚔️ 🟦 Code · 🐳 Docker · ⏱️ ~6 min</p>
+                            </div>
+                        </a>
+                        <a class="ds-card-step " href="c1-1.html">
+                            <div class="ds-card-num">I [1]</div>
+                            <div class="ds-card-body">
+                                <h3>Containerize &amp; Run SQL Server</h3>
+                                <p>Wake the keeper of records. Two ways to summon it, a shared path for the vessels, a volume for its memory.</p>
+                                <p class="ds-card-meta">🐳 Docker only · ⏱️ ~4 min + download</p>
+                            </div>
+                        </a>
+                        <a class="ds-card-step " href="c1-2.html">
+                            <div class="ds-card-num">I [2]</div>
+                            <div class="ds-card-body">
+                                <h3>SQL Server &amp; the Planets Database</h3>
+                                <p>One scroll, many vessels: Docker Compose wakes the keeper and feeds it the celestial bodies — after a health check.</p>
+                                <p class="ds-card-meta">🐙 Docker Compose · ⏱️ ~4 min</p>
+                            </div>
+                        </a>
+                        <a class="ds-card-step " href="c1-3.html">
+                            <div class="ds-card-num">I [3]</div>
+                            <div class="ds-card-body">
+                                <h3>Consume the DB via a Console App</h3>
+                                <p>Your vessel walks the shared path, asks the keeper and speaks the bodies aloud. Eight of them…</p>
+                                <p class="ds-card-meta">⚔️ 🟦 Code · 🐳 Docker · ⏱️ ~7 min</p>
+                            </div>
+                        </a>
+                        <a class="ds-card-step cursed" href="c1-skull.html">
+                            <div class="ds-card-num">☠️</div>
+                            <div class="ds-card-body">
+                                <h3>The Cursed Path — Minimal API &amp; DB Seed</h3>
+                                <p>Optional… or is it? Forge a new ledger that writes itself from the scrolls — and bring back what was lost.</p>
+                                <p class="ds-card-meta">⚔️ 🟦 Code · 🐳 Docker · ⏱️ ~12 min</p>
+                            </div>
+                        </a>
+                        <a class="ds-card-step boss" href="c1-boss.html">
+                            <div class="ds-card-num">💀</div>
+                            <div class="ds-card-body">
+                                <h3>Boss Fight — Omen of the Lost World</h3>
+                                <p>The skies are trembling. One question, one strike, the whole truth.</p>
+                                <p class="ds-card-meta">⚔️ 🟦 Code · 🐳 Docker · ⏱️ ~10 min… or a lifetime</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="c1-0.html" class="ds-button" style="text-decoration: none;">⚔️ Begin with I [0]</a>
+                    </div>
+                    <p class="ds-top"><a href="#top">Back to top ↑</a></p>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="mt-5 pt-5 text-center">
+                    <div class="ds-divider"></div>
+                    <p class="page-number">Page [9]</p>
+                    <a href="../../index.html" class="ds-button mt-3">Return to Bonfire</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/common.js"></script>
+    <script src="../../js/audio.js"></script>
+    <script src="../../js/chapter-steps.js?v=6"></script>
+</body>
+</html>

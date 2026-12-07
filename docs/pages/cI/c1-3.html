@@ -102,7 +102,7 @@
                         <b>❗ A Warning to the Unkindled</b><br>
                         Ensure <a class="ds-turn" href="c1-0.html">Challenge I [0]</a> is completed. Steps are not taken back here!<br>
                         Ensure the keeper from <a class="ds-turn" href="c1-2.html">Challenge I [2]</a> is <b>running</b>: <code>docker compose ps</code> in <code>1warm-up/mssql</code>.<br>
-                        <span class="cs-only">⚔️ C# — you need the <b>.NET 8 SDK</b> (or newer).</span>
+                        <span class="cs-only">⚔️ C# — you need the <b>.NET 10 SDK</b> (or newer).</span>
                         <span class="ts-only">🟦 TypeScript — you need <b>Node 26</b> &amp; <b>TypeScript 7</b>.</span>
                     </div>
                     <p class="ds-top"><a href="#top">Back to top ↑</a></p>
@@ -111,7 +111,7 @@
                     <h4>I. Conjure the artifact of consumption</h4>
                     <div class="ds-pair">
                         <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>cd 1warm-up
-dotnet new console -n ConsoleDb.Docker -o ConsoleDb
+dotnet new console -n ConsoleDb.Docker -o ConsoleDb -f net10.0
 cd ConsoleDb
 dotnet add package Microsoft.Data.SqlClient</code></pre></div>
                         <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>cd 1warm-up
@@ -299,13 +299,13 @@ if (planets.length &lt; 9) {
 
   &lt;PropertyGroup&gt;
     &lt;OutputType&gt;Exe&lt;/OutputType&gt;
-    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
     &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
     &lt;Nullable&gt;enable&lt;/Nullable&gt;
   &lt;/PropertyGroup&gt;
 
   &lt;ItemGroup&gt;
-    &lt;PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" /&gt;
+    &lt;PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" /&gt;
   &lt;/ItemGroup&gt;
 
 &lt;/Project&gt;
@@ -364,7 +364,7 @@ dist</code></pre></div>
                     </div>
                     <h4>Create a file named <code>Dockerfile</code></h4>
                     <div class="ds-pair">
-                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
 WORKDIR /ConsoleDb
 
 # Copy the project file first, so restore is cached as its own layer
@@ -377,7 +377,7 @@ COPY . ./
 RUN dotnet publish -c Release -o out --no-restore
 
 # Build runtime image (no SDK)
-FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+FROM mcr.microsoft.com/dotnet/runtime:10.0 AS runtime
 WORKDIR /ConsoleDb
 COPY --from=build-env /ConsoleDb/out .
 ENTRYPOINT ["dotnet", "ConsoleDb.Docker.dll"]
@@ -507,6 +507,6 @@ Scan complete. 8 celestial bodies found.
     <script src="../../js/common.js"></script>
     <script src="../../js/audio.js"></script>
     <script src="../../js/code-copy.js?v=2"></script>
-    <script src="../../js/chapter-steps.js?v=5"></script>
+    <script src="../../js/chapter-steps.js?v=6"></script>
 </body>
 </html>

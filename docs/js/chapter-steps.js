@@ -4,6 +4,7 @@
 (function () {
     const CHAPTERS = {
         I: [
+            { id: 'hub', label: '📜 I', title: 'Chapter I · Celestial Bodies', href: 'index.html' },
             { id: '0', label: 'I [0]', title: 'Console app in Docker', href: 'c1-0.html' },
             { id: '1', label: 'I [1]', title: 'SQL Server standalone', href: 'c1-1.html' },
             { id: '2', label: 'I [2]', title: 'SQL Server + init DB', href: 'c1-2.html' },

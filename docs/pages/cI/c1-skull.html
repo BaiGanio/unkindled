@@ -108,7 +108,7 @@
                         <b>❗ A Warning to the Unkindled</b><br>
                         The keeper from <a class="ds-turn" href="c1-2.html">Challenge I [2]</a> must be <b>running</b>.<br>
                         The old ledger (database <code>Planets</code>, table <code>Planet</code>) stays untouched. You forge a <b>new</b> ledger: database <code>Planetarium</code>.<br>
-                        <span class="cs-only">⚔️ C# — you need the <b>.NET 9 SDK</b> and the EF Core tool: <code>dotnet tool install --global dotnet-ef</code>.</span>
+                        <span class="cs-only">⚔️ C# — you need the <b>.NET 10 SDK</b> and the EF Core tool: <code>dotnet tool install --global dotnet-ef</code>.</span>
                         <span class="ts-only">🟦 TypeScript — you need <b>Node 26</b> &amp; <b>TypeScript 7</b>.</span><br>
                         <b>Walking both blades?</b> They share the same new ledger. Walk the C# blade first, or drop the ledger between them (see <a class="ds-turn" href="#cleansing">Cleansing</a>).
                     </div>
@@ -118,10 +118,10 @@
                     <h4>I. Conjure the artifact</h4>
                     <div class="ds-pair">
                         <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>cd 1warm-up
-dotnet new web -n Planetarium.Docker.Api -o Planetarium.Docker.Api
+dotnet new web -n Planetarium.Docker.Api -o Planetarium.Docker.Api -f net10.0
 cd Planetarium.Docker.Api
-dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 9.0.0
-dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.0</code></pre></div>
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer --version 10.0.15
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 10.0.15</code></pre></div>
                         <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>cd 1warm-up
 mkdir Planetarium.Api.ts
 cd Planetarium.Api.ts
@@ -449,7 +449,8 @@ app.get("/planets", async (_req, res) =&gt; {
     res.json(result.recordset);
 });
 
-const port = Number(process.env.PORT ?? "8080");
+// On your machine: 5121 (8080 is often taken). In the vessel the Dockerfile sets PORT=8080.
+const port = Number(process.env.PORT ?? "5121");
 app.listen(port, () =&gt; console.log(`🔥 The Planetarium listens on http://localhost:${port}/planets`));
 </code></pre></div>
                     </div>
@@ -472,7 +473,7 @@ dotnet ef migrations add InitialCreate</code></pre></div>
                         <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>npm run build
 npm start</code></pre></div>
                     </div>
-                    <p>Open <span class="cs-only"><a class="ds-turn" href="http://localhost:5121/planets" target="_blank">http://localhost:5121/planets</a> (the port is in <code>Properties/launchSettings.json</code>)</span><span class="ts-only"><a class="ds-turn" href="http://localhost:8080/planets" target="_blank">http://localhost:8080/planets</a></span>.</p>
+                    <p>Open <span class="cs-only"><code>http://localhost:&lt;port&gt;/planets</code> — your port is in <code>Properties/launchSettings.json</code> (<code>"http"</code> profile) and in the terminal: <code>Now listening on: http://localhost:5161</code></span><span class="ts-only"><a class="ds-turn" href="http://localhost:5121/planets" target="_blank">http://localhost:5121/planets</a></span>.</p>
                     <div class="ds-code "><div class="ds-code-label">👁️ The vision · the terminal</div><pre><code>🪐 The ledger was rewritten: 8 celestial bodies seeded.</code></pre></div>
                     <div class="ds-code "><div class="ds-code-label">👁️ The vision · the browser</div><pre><code>[
   { "id": 1, "planetID": 1, "name": "Mercury", "massEarths": 0.055, ... },
@@ -489,7 +490,7 @@ npm start</code></pre></div>
                         <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Planetarium.Docker.Api.csproj</div><pre><code>&lt;Project Sdk="Microsoft.NET.Sdk.Web"&gt;
 
   &lt;PropertyGroup&gt;
-    &lt;TargetFramework&gt;net9.0&lt;/TargetFramework&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
     &lt;Nullable&gt;enable&lt;/Nullable&gt;
     &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
 
@@ -501,12 +502,12 @@ npm start</code></pre></div>
   &lt;/PropertyGroup&gt;
 
   &lt;ItemGroup&gt;
-    &lt;PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" /&gt;
-    &lt;PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.0"&gt;
+    &lt;PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" /&gt;
+    &lt;PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15"&gt;
       &lt;IncludeAssets&gt;runtime; build; native; contentfiles; analyzers; buildtransitive&lt;/IncludeAssets&gt;
       &lt;PrivateAssets&gt;all&lt;/PrivateAssets&gt;
     &lt;/PackageReference&gt;
-    &lt;PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" /&gt;
+    &lt;PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" /&gt;
   &lt;/ItemGroup&gt;
 
 &lt;/Project&gt;
@@ -570,6 +571,10 @@ ENTRYPOINT ["node", "dist/Program.js"]
                         <li class="cs-only">⚔️ <code>ConnectionStrings__DefaultConnection</code> — the double underscore <code>__</code> means "go one level deeper" in <code>appsettings.json</code>. The environment variable wins over the file.</li>
                         <li>Inside the vessel, the keeper is <code>planetarium-mssql-server,1433</code> — by name, on the shared path. Like in Challenge I [3].</li>
                     </ul>
+                    <div class="ds-omen">
+                        <b>💡 Error <code>port is already allocated</code> / <code>address already in use</code>?</b><br>
+                        Something else lives on that port. On macOS, <b>AirPlay Receiver</b> often holds <code>5000</code>. Change the left number, e.g. <code>-p 5050:8080</code>, and open that port instead.
+                    </div>
                     <p>Open <span class="cs-only"><a class="ds-turn" href="http://localhost:5000/planets" target="_blank">http://localhost:5000/planets</a></span><span class="ts-only"><a class="ds-turn" href="http://localhost:5001/planets" target="_blank">http://localhost:5001/planets</a></span>. Listen to it:</p>
                     <div class="ds-pair">
                         <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>docker logs planetarium-api</code></pre></div>
@@ -669,6 +674,6 @@ docker rmi planetarium-api-ts</code></pre></div>
     <script src="../../js/common.js"></script>
     <script src="../../js/audio.js"></script>
     <script src="../../js/code-copy.js?v=2"></script>
-    <script src="../../js/chapter-steps.js?v=5"></script>
+    <script src="../../js/chapter-steps.js?v=6"></script>
 </body>
 </html>

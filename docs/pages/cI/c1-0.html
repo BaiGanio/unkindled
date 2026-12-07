@@ -98,7 +98,7 @@
 
                     <div class="ds-omen">
                         <b>❗ A Warning to the Unkindled</b><br>
-                        <span class="cs-only">⚔️ C# — Console apps are <b>forsaken</b> by built-in Docker support in .NET. Thus, you must rely on the ancient rite of the <b>Dockerfile</b>. Ensure your <code>.csproj</code> binds itself to <code>net8.0</code>.</span>
+                        <span class="cs-only">⚔️ C# — Console apps are <b>forsaken</b> by built-in Docker support in .NET. Thus, you must rely on the ancient rite of the <b>Dockerfile</b>. Ensure your <code>.csproj</code> binds itself to <code>net10.0</code>.</span>
                         <span class="ts-only">🟦 TypeScript — Node does not speak TypeScript in the vessel. You must first <b>compile</b> it to JavaScript with <code>tsc</code>. Ensure you wield <b>Node 26</b> &amp; <b>TypeScript 7</b>.</span>
                     </div>
                     <p class="ds-top"><a href="#top">Back to top ↑</a></p>
@@ -109,7 +109,7 @@
                     <div class="ds-pair">
                         <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>mkdir 1warm-up
 cd 1warm-up
-dotnet new console -n Console.Docker -o Console
+dotnet new console -n Console.Docker -o Console -f net10.0
 cd Console</code></pre></div>
                         <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>mkdir 1warm-up
 cd 1warm-up
@@ -238,7 +238,7 @@ console.log("-".repeat(90));</code></pre></div>
 
   &lt;PropertyGroup&gt;
     &lt;OutputType&gt;Exe&lt;/OutputType&gt;
-    &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
 
     &lt;!-- code omitted for bravery --&gt;
 
@@ -298,7 +298,7 @@ ID    Name        Mass(E)   Radius(km)    Dist(AU)  Rings   Atmosphere
                     <h4>Create a file named <code>Dockerfile</code> inside the project directory</h4>
                     
                     <div class="ds-pair">
-                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
 WORKDIR /Console
 
 # Copy everything
@@ -309,7 +309,7 @@ RUN dotnet restore
 RUN dotnet publish -c Release -o out
 
 # Build runtime image
-FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+FROM mcr.microsoft.com/dotnet/runtime:10.0 AS runtime
 WORKDIR /Console
 COPY --from=build-env /Console/out .
 ENTRYPOINT ["dotnet", "Console.Docker.dll"]</code></pre></div>
@@ -337,7 +337,7 @@ ENTRYPOINT ["node", "dist/Program.js"]</code></pre></div>
                     <h4>1️⃣ Stage 1 — The Build Environment</h4>
                     
                     <div class="ds-pair">
-                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
 WORKDIR /Console
 
 # Copy everything
@@ -381,7 +381,7 @@ RUN npm run build</code></pre></div>
                     
                     <div class="ds-pair">
                         <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code># Build runtime image
-FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+FROM mcr.microsoft.com/dotnet/runtime:10.0 AS runtime
 WORKDIR /Console
 COPY --from=build-env /Console/out .
 ENTRYPOINT ["dotnet", "Console.Docker.dll"]</code></pre></div>
@@ -494,6 +494,6 @@ docker rmi planetarium-ts-image</code></pre></div>
     <script src="../../js/common.js"></script>
     <script src="../../js/audio.js"></script>
     <script src="../../js/code-copy.js?v=2"></script>
-    <script src="../../js/chapter-steps.js?v=5"></script>
+    <script src="../../js/chapter-steps.js?v=6"></script>
 </body>
 </html>

@@ -111,7 +111,7 @@
                     <h4>I. Conjure the boss artifact</h4>
                     <div class="ds-pair">
                         <div class="ds-code cs"><div class="ds-code-label">⚔️ C#</div><pre><code>cd 1warm-up
-dotnet new console -n C1Boss.Docker -o C1Boss
+dotnet new console -n C1Boss.Docker -o C1Boss -f net10.0
 cd C1Boss
 dotnet add package Microsoft.Data.SqlClient</code></pre></div>
                         <div class="ds-code ts"><div class="ds-code-label">🟦 TypeScript</div><pre><code>cd 1warm-up
@@ -697,13 +697,13 @@ export class Battles {
 
   &lt;PropertyGroup&gt;
     &lt;OutputType&gt;Exe&lt;/OutputType&gt;
-    &lt;TargetFramework&gt;net9.0&lt;/TargetFramework&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
     &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
     &lt;Nullable&gt;enable&lt;/Nullable&gt;
   &lt;/PropertyGroup&gt;
 
   &lt;ItemGroup&gt;
-    &lt;PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" /&gt;
+    &lt;PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" /&gt;
   &lt;/ItemGroup&gt;
 
 &lt;/Project&gt;
@@ -780,7 +780,7 @@ obj</code></pre></div>
 dist</code></pre></div>
                     </div>
                     <div class="ds-pair">
-                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build-env
+                        <div class="ds-code cs"><div class="ds-code-label">⚔️ C# · Dockerfile</div><pre><code>FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build-env
 WORKDIR /C1Boss
 
 # Copy the project file first, so restore is cached as its own layer
@@ -792,7 +792,7 @@ COPY . ./
 RUN dotnet publish -c Release -o out --no-restore
 
 # Build runtime image (no SDK)
-FROM mcr.microsoft.com/dotnet/runtime:9.0 AS runtime
+FROM mcr.microsoft.com/dotnet/runtime:10.0 AS runtime
 WORKDIR /C1Boss
 COPY --from=build-env /C1Boss/out .
 ENTRYPOINT ["dotnet", "C1Boss.Docker.dll"]
@@ -883,6 +883,6 @@ docker volume rm standalone_mssql_server_data</code></pre></div>
     <script src="../../js/common.js"></script>
     <script src="../../js/audio.js"></script>
     <script src="../../js/code-copy.js?v=2"></script>
-    <script src="../../js/chapter-steps.js?v=5"></script>
+    <script src="../../js/chapter-steps.js?v=6"></script>
 </body>
 </html>

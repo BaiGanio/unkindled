@@ -33,5 +33,6 @@ app.get("/planets", async (_req, res) => {
     res.json(result.recordset);
 });
 
-const port = Number(process.env.PORT ?? "8080");
+// On your machine: 5121 (8080 is often taken). In the vessel the Dockerfile sets PORT=8080.
+const port = Number(process.env.PORT ?? "5121");
 app.listen(port, () => console.log(`🔥 The Planetarium listens on http://localhost:${port}/planets`));
